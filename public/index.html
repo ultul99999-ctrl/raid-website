@@ -349,6 +349,7 @@ body.app-mode .wrap{max-width:none;padding:0}
       <label>選一場出團</label><select id="announceRaid" onchange="renderAnnounce()"></select>
       <label>公告內容（複製貼到公會群組）</label><textarea id="announceText" readonly></textarea>
       <button onclick="copyAnnounce()">複製公告</button>
+      <button class="ghost" onclick="sendAnnounceToDc()">💬 傳到 DC</button>
     </div>
   </div>
 
@@ -361,6 +362,16 @@ body.app-mode .wrap{max-width:none;padding:0}
       <button onclick="installApp()">📱 安裝APP到手機</button>
       <button class="ghost" onclick="showChangePassword()">🔑 修改密碼</button>
       <button class="ghost" onclick="doLogout()">🚪 登出</button>
+    </div>
+    <div class="card"><h2>💬 DC 通知（Discord）</h2>
+      <p style="color:#c9a582;line-height:1.7">填好之後，建立出團、公告頁按「傳到 DC」，就會自動傳到你們公會的 DC 頻道，不用自己複製貼上。</p>
+      <p style="color:#c9a582;line-height:1.7">怎麼拿 Webhook 網址：<br>1. 打開你們公會的 Discord 伺服器（要有管理權限）<br>2. 伺服器設定 → 整合 → Webhook<br>3. 新增 Webhook，選要收通知的頻道<br>4. 按「複製 Webhook 網址」，貼到下面儲存</p>
+      <label>Discord Webhook 網址</label><input id="discordWebhook" placeholder="https://discord.com/api/webhooks/...">
+      <div class="row"><span>目前狀態</span><b id="discordStatus">尚未設定</b></div>
+      <button onclick="saveDiscord()">儲存 DC 通知</button>
+      <button class="ghost" onclick="testDiscord()">傳測試訊息到 DC</button>
+      <button class="ghost" onclick="clearDiscord()">清除</button>
+      <p style="color:#8a93a6;line-height:1.6">Webhook 網址等於頻道鑰匙，不要貼給別人看；外洩了到 DC 把那個 Webhook 刪掉重建一個就好。</p>
     </div>
   </div>
 
@@ -458,8 +469,8 @@ function applyJoinGuild(){
 }
 
 const INFO={
-core:['核心用法','魔獸世界公會團本這樣排：\n\n1. 會長點「註冊公會」送出申請，等開通後用申請帳號登入。\n2. 到「成員」新增角色，選職業、坦克／治療／輸出定位，填裝等。\n3. 到「出團」建立團本，填首領、集合時間地點、總人數與坦克／治療／輸出名額。\n4. 依名單標記報名、候補、請假，下一團大卡會顯示進度與缺額。\n5. 開打前點名到場／缺席，統計出席率，誰常缺席一目了然。\n6. 到「公告」一鍵複製，貼到公會頻道、Discord 或 LINE 通知大家集合。'],
-features:['功能說明','・下一團大卡：首領、集合時間、報名進度與坦補輸出缺額\n・成員名單：13 種魔獸職業、定位、裝等\n・五種狀態：報名、候補、請假、到場、缺席\n・缺席統計與出席率\n・公告依定位分組，一鍵複製\n・手機可安裝到主畫面，資料長期保存\n・都可以客製化，依公會需求調整'],
+core:['核心用法','魔獸世界公會團本這樣排：\n\n1. 會長點「註冊公會」送出申請，等開通後用申請帳號登入。\n2. 到「成員」新增角色，選職業、坦克／治療／輸出定位，填裝等。\n3. 到「出團」建立團本，填首領、集合時間地點、總人數與坦克／治療／輸出名額。\n4. 依名單標記報名、候補、請假，下一團大卡會顯示進度與缺額。\n5. 開打前點名到場／缺席，統計出席率，誰常缺席一目了然。\n6. 到「公告」一鍵複製，貼到公會頻道，或在設置填 DC Webhook 後按「傳到 DC」自動傳到 Discord 頻道。'],
+features:['功能說明','・下一團大卡：首領、集合時間、報名進度與坦補輸出缺額\n・成員名單：13 種魔獸職業、定位、裝等\n・五種狀態：報名、候補、請假、到場、缺席\n・缺席統計與出席率\n・公告依定位分組，一鍵複製或傳到 DC（Discord）\n・手機可安裝到主畫面，資料長期保存\n・都可以客製化，依公會需求調整'],
 contact:['聯絡我們','官方 LINE：@036wntvk\n加好友：https://line.me/R/ti/p/@036wntvk\n\n註冊開通、客製化或其他商品問題，都可以加官方 LINE 詢問。'],
 pricing:['收費方式','公會出團排班表目前全部免費，試用版免費用。\n\n之後若開始收費，會先公告再實施，不會自動扣款。都可以客製化，需求請加官方 LINE @036wntvk 詢問。'],
 terms:['服務條款','使用本系統即同意：\n・註冊資料請填正確，帳號密碼請自行保管。\n・不得用本系統從事違法、詐騙或侵害他人權益的行為。\n・系統維護或主機異常時可能短暫無法使用，我們會盡力恢復。\n・違規或濫用帳號，管理員可停用該公會。\n・條款如有修改，會公告於本頁。'],
@@ -576,6 +587,8 @@ function render(){
   $('hallGuild').textContent=DATA.company.name;
   $('settingGuild').textContent=DATA.company.name;
   $('settingLeader').textContent=DATA.user.name;
+  if(document.activeElement!==$('discordWebhook'))$('discordWebhook').value=DATA.company.discordWebhook||'';
+  $('discordStatus').textContent=DATA.company.discordWebhook?'已設定 ✅':'尚未設定';
   $('whoCompany').textContent=DATA.company.neverExpire?'永不到期':DATA.company.expiresAt?'期限到 '+DATA.company.expiresAt.slice(0,10):'使用中';
   if(!$('memberClass').options.length)$('memberClass').innerHTML=(DATA.classes||[]).map(c=>'<option>'+esc(c)+'</option>').join('');
   const raids=[...DATA.raids].sort((a,b)=>String(a.datetime).localeCompare(String(b.datetime)));
@@ -596,7 +609,7 @@ function render(){
   $('raidList').innerHTML=raids.length?raids.map(r=>{
     const c=raidCounts(r);
     return '<div class="row"><span><b>'+esc(r.title)+'</b><br><span style="color:#c9a582">首領 '+esc(r.boss)+'｜'+esc(fmtDt(r.datetime))+(r.place?'｜'+esc(r.place):'')+'<br>參加 '+c.join+'/'+r.needTotal+'（坦 '+c.tank+'/'+r.needTank+' 治 '+c.healer+'/'+r.needHealer+' 輸 '+c.dps+'/'+r.needDps+'）請假 '+c.leave+' 候補 '+c.bench+' 到場 '+c.present+' 缺席 '+c.absent+'</span></span>'
-      +'<span><button class="small" onclick="openSignup(\''+r.id+'\')">報名點名</button><button class="small ghost" onclick="editRaid(\''+r.id+'\')">編輯</button><button class="small danger" data-t="'+esc(r.title)+'" onclick="deleteRaid(\''+r.id+'\',this.dataset.t)">刪除</button></span></div>';
+      +'<span><button class="small" onclick="openSignup(\''+r.id+'\')">報名點名</button><button class="small ghost" onclick="sendRaidToDc(\''+r.id+'\')">傳到 DC</button><button class="small ghost" onclick="editRaid(\''+r.id+'\')">編輯</button><button class="small danger" data-t="'+esc(r.title)+'" onclick="deleteRaid(\''+r.id+'\',this.dataset.t)">刪除</button></span></div>';
   }).join(''):'<p style="color:#c9a582">還沒有出團。</p>';
   // 報名點名
   const cur=DATA.raids.find(r=>r.id===CURRAID);
@@ -681,6 +694,16 @@ async function copyAnnounce(){
   try{await navigator.clipboard.writeText(t);await showOk('公告已複製，貼到公會群組就可以。');}
   catch(e){$('announceText').select();document.execCommand('copy');await showOk('公告已複製，貼到公會群組就可以。');}
 }
+
+async function saveDiscord(){await call('/api/company/discord-save',{webhook:$('discordWebhook').value.trim()});}
+async function clearDiscord(){if(!await showConfirm('確定清除 DC 通知？之後按傳到 DC 會先叫你重新設定。'))return;$('discordWebhook').value='';await call('/api/company/discord-save',{webhook:''});}
+async function testDiscord(){await call('/api/company/discord-test',{});}
+async function sendAnnounceToDc(){
+  const t=$('announceText').value;
+  if(!DATA.raids.length)return showWarn('還沒有出團，先建立一場出團再傳到 DC。');
+  await call('/api/company/discord-send',{text:t});
+}
+async function sendRaidToDc(raidId){await call('/api/company/discord-send',{raidId});}
 function enterApp(data){
   DATA=data;
   document.body.classList.remove('auth-mode');
