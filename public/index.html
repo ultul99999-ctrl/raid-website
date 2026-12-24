@@ -7,39 +7,41 @@
 <meta name="description" content="公會出團排班表：團本出團、成員報名、點名、缺席統計與出席率。都可以客製化。">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
-<meta name="theme-color" content="#0b0b10">
+<meta name="theme-color" content="#0b0705">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b0b10;color:#f2ead8;font-family:"Microsoft JhengHei",sans-serif}
-.wrap{max-width:760px;margin:0 auto;padding:18px 14px 60px}
-h1{color:#f5c542;text-align:center;margin:18px 0 4px;font-size:34px}
-.sub{text-align:center;color:#a99f83;margin-bottom:18px}
-.card{background:#15151f;border:1px solid #3a3220;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-.card h2{margin:0 0 12px;color:#f5c542;font-size:20px;cursor:pointer}
-label{display:block;margin:10px 0 4px;color:#d8cfae;font-size:14px}
-input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #4a4028;background:#0f0f16;color:#f2ead8;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:#0b0705;color:#fff6e8;font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,rgba(255,122,26,.48),#170b04 72%);border:1px solid #4a2c14;border-radius:24px;padding:22px 18px 20px;margin-bottom:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.hero .hero-art{width:100%;max-width:760px;border-radius:18px;height:auto;margin:0 auto;display:block;filter:drop-shadow(0 0 26px rgba(255,122,26,.75))}
+.hero-sub{color:#ffc53d;font-size:16px;font-weight:900;letter-spacing:4px;text-align:center;margin-top:6px}
+.card{background:#1c1008;border:1px solid #4a2c14;border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.card h2{margin:0 0 12px;color:#ffc53d;font-size:21px;cursor:pointer;font-weight:900}
+label{display:block;margin:10px 0 4px;color:#e8d5bd;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border-radius:14px;border:1px solid #4a2c14;background:#120a05;color:#fff6e8;font-size:16px;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #ff7a1a;border-color:#ff7a1a}
 select{min-height:48px;cursor:pointer}
-button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;background:linear-gradient(180deg,#ffd95e,#e8a91c);color:#241a00;width:100%;margin-top:14px}
-button.ghost{background:#22222f;color:#f2ead8;border:1px solid #4a4028}
-button.small{width:auto;padding:8px 14px;font-size:14px;margin:4px 4px 0 0}
-button.danger{background:#5a1f1f;color:#ffd7d7}
-.tabs{display:flex;gap:8px}.tabs button{flex:1;background:#22222f;color:#a99f83;border:1px solid #4a4028}
-.tabs button.on{background:linear-gradient(180deg,#ffd95e,#e8a91c);color:#241a00}
+button{cursor:pointer;border:0;border-radius:999px;padding:13px 18px;font-size:16px;font-weight:900;background:#ff7a1a;color:#2a1200;width:100%;margin-top:14px;font-family:inherit;box-shadow:0 0 18px rgba(255,122,26,.35)}
+button:active{transform:scale(.98)}
+button.ghost{background:transparent;color:#ffc53d;border:1px solid #ffc53d;box-shadow:none}
+button.small{width:auto;padding:8px 16px;font-size:14px;margin:4px 4px 0 0}
+button.danger{background:#7a1f14;color:#ffd7c2;box-shadow:none}
+.tabs{display:flex;gap:8px}.tabs button{flex:1;background:#1c1008;color:#c9a582;border:1px solid #4a2c14;box-shadow:none}
+.tabs button.on{background:#ffc53d;color:#451a03;border-color:#ffc53d}
 .links{text-align:center;margin-top:14px;font-size:14px}
-.links a{color:#f5c542;margin:0 8px;cursor:pointer;text-decoration:underline}
+.links a{color:#ffc53d;margin:0 8px;cursor:pointer;text-decoration:underline}
 .hidden{display:none!important}
 .big{display:flex;gap:12px}.big button{flex:1;padding:26px 10px;font-size:22px;border-radius:18px}
-.big .out{background:linear-gradient(180deg,#8fd0ff,#2f7fc4);color:#06263f}
-.stat{display:flex;gap:10px;text-align:center}.stat div{flex:1;background:#0f0f16;border:1px solid #3a3220;border-radius:12px;padding:12px 4px}
-.stat b{display:block;font-size:24px;color:#f5c542}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #2c2c3a;padding:8px 6px;text-align:left}
-th{color:#f5c542}.late{color:#ff9d5c;font-weight:700}.ok{color:#8fe388}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #2c2c3a;flex-wrap:wrap}
-.tag{background:#2a2410;color:#f5c542;border-radius:99px;padding:2px 10px;font-size:12px}
+.big .out{background:#ff7a1a;color:#2a1200}
+.stat{display:flex;gap:10px;text-align:center}.stat div{flex:1;background:#120a05;border:1px solid #4a2c14;border-radius:16px;padding:12px 4px}
+.stat b{display:block;font-size:24px;color:#ffc53d}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #4a2c14;padding:8px 6px;text-align:left}
+th{color:#ffc53d}.late{color:#ff7a1a;font-weight:700}.ok{color:#34d399}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #4a2c14;flex-wrap:wrap}
+.tag{background:#059669;color:#fff;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:900}
 .switch{display:flex;align-items:center;gap:10px;margin:12px 0}.switch input{width:auto;transform:scale(1.4)}
-/* 會動的系統彈窗 */
-#modalBg{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:99;animation:fade .2s}
+#modalBg{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:99;animation:fade .2s}
 #modalBg.show{display:flex}
-.modal{background:#1a1a26;border:1px solid #f5c542;border-radius:18px;padding:26px;max-width:88vw;width:380px;text-align:center;animation:pop .28s cubic-bezier(.2,1.6,.4,1)}
+.modal{background:#1c1008;border:1px solid #ffc53d;border-radius:24px;padding:26px;max-width:88vw;width:380px;text-align:center;animation:pop .28s cubic-bezier(.2,1.6,.4,1);box-shadow:0 0 40px rgba(255,122,26,.35)}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 .modal .icon{font-size:54px;line-height:1}
@@ -47,25 +49,24 @@ th{color:#f5c542}.late{color:#ff9d5c;font-weight:700}.ok{color:#8fe388}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 .modal p{white-space:pre-line;line-height:1.6}
 .modal .btns{display:flex;gap:10px}.modal .btns button{flex:1}
-.check{width:74px;height:74px;margin:0 auto}.check circle{fill:none;stroke:#8fe388;stroke-width:4;stroke-dasharray:220;stroke-dashoffset:220;animation:draw .5s forwards}
-.check path{fill:none;stroke:#8fe388;stroke-width:6;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .4s .35s forwards}
+.check{width:74px;height:74px;margin:0 auto}.check circle{fill:none;stroke:#34d399;stroke-width:4;stroke-dasharray:220;stroke-dashoffset:220;animation:draw .5s forwards}
+.check path{fill:none;stroke:#34d399;stroke-width:6;stroke-linecap:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw .4s .35s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.clock{text-align:center;font-size:42px;color:#f5c542;font-weight:800;margin:6px 0}
+.clock{text-align:center;font-size:42px;color:#ffc53d;font-weight:800;margin:6px 0}
 .brush{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.brush button{flex:1;min-width:70px;margin:0;padding:12px 4px}
 .brush button.on{outline:3px solid #fff}
 .gridwrap{overflow-x:auto}.grid{border-collapse:separate;border-spacing:3px;font-size:12px}
 .grid th,.grid td{border:0;padding:0;text-align:center;white-space:nowrap}
-.grid .cell{width:34px;height:38px;border-radius:8px;background:#0f0f16;color:#8a7f63;cursor:pointer;font-size:12px;font-weight:700}
-.grid .cell:hover{outline:2px solid #f5c542}.grid .emp{text-align:left;font-size:14px;padding-right:6px;position:sticky;left:0;background:#15151f}
-.grid .wknd{color:#ff9d5c}
-
+.grid .cell{width:34px;height:38px;border-radius:8px;background:#120a05;color:#c9a582;cursor:pointer;font-size:12px;font-weight:700}
+.grid .cell:hover{outline:2px solid #ffc53d}.grid .emp{text-align:left;font-size:14px;padding-right:6px;position:sticky;left:0;background:#1c1008}
+.grid .wknd{color:#ff7a1a}
 /* 火焰分寶總管理風格（只套後台） */
 .flame-admin{background:#15151d;border:1px solid #8a6d2f;border-radius:14px;padding:22px;color:#eee}
 .flame-admin .fa-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.flame-admin .fa-head h2{font-size:22px;color:#f5c542;margin:0;border:0;padding:0}
+.flame-admin .fa-head h2{font-size:22px;color:#ffc53d;margin:0;border:0;padding:0}
 .flame-admin .fa-muted{color:#aaa;font-size:14px;line-height:1.6}
 .flame-admin .fa-card{background:#1d1a10;border:1px solid #c9971c;border-radius:12px;padding:16px 18px;margin:14px 0}
-.flame-admin .fa-card>h3,.flame-admin .fa-card>h2{margin:0 0 8px;font-size:19px;color:#f5c542;border:0;padding:0}
+.flame-admin .fa-card>h3,.flame-admin .fa-card>h2{margin:0 0 8px;font-size:19px;color:#ffc53d;border:0;padding:0}
 .flame-admin .fa-big{font-size:34px;font-weight:800;color:#fff;line-height:1.2}
 .flame-admin .fa-nums{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px;font-size:15px}
 .flame-admin button{width:auto;background:#c9971c;color:#111;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;margin:2px;font-size:14px}
@@ -74,9 +75,9 @@ th{color:#f5c542}.late{color:#ff9d5c;font-weight:700}.ok{color:#8fe388}
 .flame-admin table{width:100%;border-collapse:collapse;font-size:14px}
 .flame-admin th,.flame-admin td{border-bottom:1px solid #333;padding:9px 6px;text-align:left;vertical-align:top;color:#eee}
 .flame-admin .rec{border-bottom:1px solid #333;padding:9px 6px}
-.flame-admin .fa-list-title{font-size:19px;color:#f5c542;margin:18px 0 4px}
+.flame-admin .fa-list-title{font-size:19px;color:#ffc53d;margin:18px 0 4px}
 .flame-admin .company-card{background:#1a1a24;border:1px solid #444;border-radius:12px;padding:16px;margin:12px 0}
-.flame-admin .company-card h3{margin:0 0 10px;font-size:19px;color:#f5c542;word-break:break-word}
+.flame-admin .company-card h3{margin:0 0 10px;font-size:19px;color:#ffc53d;word-break:break-word}
 .flame-admin .company-info{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:15px;line-height:1.5}
 .flame-admin .company-info .k{color:#aaa}
 .flame-admin .company-info .v{color:#eee;word-break:break-all;min-width:0}
@@ -87,16 +88,30 @@ th{color:#f5c542}.late{color:#ff9d5c;font-weight:700}.ok{color:#8fe388}
 .tabs{flex-wrap:wrap}.tabs button{min-width:70px}
 .progress{height:14px;background:#0f0f16;border:1px solid #3a3220;border-radius:99px;overflow:hidden;margin:8px 0}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,#e8a91c,#ffd95e)}
-.role-tank{color:#8fd0ff}.role-healer{color:#8fe388}.role-dps{color:#ff9d5c}
+.role-tank{color:#8fd0ff}.role-healer{color:#8fe388}.role-dps{color:#ff7a1a}
 textarea{min-height:150px;line-height:1.6}
-footer{text-align:center;color:#8a7f63;font-size:13px;margin-top:26px;line-height:2}
-footer a{color:#f5c542;font-weight:700}
+footer{text-align:center;color:#c9a582;font-size:13px;margin-top:26px;line-height:2}
+footer a{color:#ffc53d;font-weight:700}
+
+/* 總覽卡片同款：後台 */
+.flame-admin{background:#1c1008;border:1px solid #4a2c14;border-radius:24px}
+.flame-admin .fa-card{background:#170b04;border:1px solid #4a2c14;border-radius:18px}
+.flame-admin .company-card{background:#170b04;border:1px solid #4a2c14;border-radius:18px}
+.flame-admin button{background:#ff7a1a;color:#2a1200;border-radius:999px}
+.flame-admin button.gray,.flame-admin button.ghost{background:transparent;color:#ffc53d;border:1px solid #ffc53d}
+.flame-admin button.danger{background:#7a1f14;color:#ffd7c2}
+.progress{height:14px;background:#120a05;border:1px solid #4a2c14;border-radius:99px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#ff7a1a,#ffc53d)}
+.role-tank{color:#8fd0ff}.role-healer{color:#34d399}.role-dps{color:#ff7a1a}
+footer a{color:#ffc53d}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>🔥 公會出團排班表</h1>
-<div class="sub">團本出團・報名點名・缺席統計・都可以客製化</div>
+<div class="hero">
+<img class="hero-art" src="/hero.webp" alt="Q版魔獸角色專屬動作">
+<div class="hero-sub">魔獸團本排班</div>
+</div>
 
 <div id="authView">
   <div class="tabs">
@@ -124,7 +139,7 @@ footer a{color:#f5c542;font-weight:700}
   </div>
   <div class="card hidden" id="forgotCard">
     <h2>忘記密碼</h2>
-    <p style="color:#a99f83;line-height:1.6">重設密碼申請後，臨時密碼會寄到你的註冊信箱。用臨時密碼登入後，到「修改密碼」換成自己的新密碼。</p>
+    <p style="color:#c9a582;line-height:1.6">重設密碼申請後，臨時密碼會寄到你的註冊信箱。用臨時密碼登入後，到「修改密碼」換成自己的新密碼。</p>
     <label>公會名稱</label><select id="fgCompany" onchange="syncCompany(this)"><option value="">選擇公會</option></select>
     <label>帳號</label><input id="fgAccount">
     <label>註冊信箱</label><input id="fgEmail" type="email">
@@ -135,7 +150,7 @@ footer a{color:#f5c542;font-weight:700}
 
 <div id="appView" class="hidden">
   <div class="card">
-    <div class="row" style="border:0;padding:0"><div><b id="whoName"></b> <span class="tag">會長</span><div style="color:#a99f83" id="whoCompany"></div></div>
+    <div class="row" style="border:0;padding:0"><div><b id="whoName"></b> <span class="tag">會長</span><div style="color:#c9a582" id="whoCompany"></div></div>
     <button class="small ghost" onclick="doLogout()">登出</button></div>
     <div class="tabs" style="margin-top:14px">
       <button id="tab-raids" class="on" onclick="showTab('raids')">⚔️ 出團</button>
@@ -148,7 +163,7 @@ footer a{color:#f5c542;font-weight:700}
   <div id="pane-raids">
     <div class="card" id="nextRaidCard"><h2>⚔️ 下一團</h2><div id="nextRaid"></div></div>
     <div class="card"><h2>📅 團本出團列表</h2><div id="raidList"></div>
-      <h3 style="color:#f5c542" id="raidFormTitle">建立出團</h3>
+      <h3 style="color:#ffc53d" id="raidFormTitle">建立出團</h3>
       <input type="hidden" id="raidId">
       <label>團本名稱</label><input id="raidTitle" placeholder="例如：熔火王座普通難度">
       <label>首領名稱</label><input id="raidBoss" placeholder="例如：熔岩首領">
@@ -168,7 +183,7 @@ footer a{color:#f5c542;font-weight:700}
 
   <div id="pane-members" class="hidden">
     <div class="card"><h2>👥 成員名單</h2><div id="memberList"></div>
-      <h3 style="color:#f5c542" id="memberFormTitle">新增成員</h3>
+      <h3 style="color:#ffc53d" id="memberFormTitle">新增成員</h3>
       <input type="hidden" id="memberId">
       <label>角色名稱</label><input id="memberName">
       <label>職業</label><select id="memberClass"></select>
@@ -181,7 +196,7 @@ footer a{color:#f5c542;font-weight:700}
 
   <div id="pane-stats" class="hidden">
     <div class="card"><h2>📊 缺席統計與出席率</h2><div id="statsTable" style="overflow-x:auto"></div>
-    <p style="color:#a99f83;line-height:1.6">出席率＝到場次數 ÷（到場＋缺席）次數。還沒點名的不算。</p></div>
+    <p style="color:#c9a582;line-height:1.6">出席率＝到場次數 ÷（到場＋缺席）次數。還沒點名的不算。</p></div>
   </div>
 
   <div id="pane-announce" class="hidden">
@@ -378,18 +393,18 @@ function render(){
   if(next){
     const c=raidCounts(next), pct=next.needTotal?Math.min(100,Math.round(c.join/next.needTotal*100)):0;
     $('nextRaid').innerHTML='<div style="font-size:20px"><b>'+esc(next.title)+'</b></div>'
-      +'<div style="color:#a99f83;line-height:1.7">首領：'+esc(next.boss)+'｜集合：'+esc(fmtDt(next.datetime))+(next.place?'｜地點：'+esc(next.place):'')+'</div>'
+      +'<div style="color:#c9a582;line-height:1.7">首領：'+esc(next.boss)+'｜集合：'+esc(fmtDt(next.datetime))+(next.place?'｜地點：'+esc(next.place):'')+'</div>'
       +'<div class="progress"><i style="width:'+pct+'%"></i></div>'
-      +'<div>已報名參加 <b style="color:#f5c542">'+c.join+' / '+next.needTotal+'</b> 人，還缺 <b style="color:#ff9d5c">'+Math.max(0,next.needTotal-c.join)+'</b> 人'
+      +'<div>已報名參加 <b style="color:#ffc53d">'+c.join+' / '+next.needTotal+'</b> 人，還缺 <b style="color:#ff7a1a">'+Math.max(0,next.needTotal-c.join)+'</b> 人'
       +'（坦克 '+c.tank+'/'+next.needTank+'・治療 '+c.healer+'/'+next.needHealer+'・輸出 '+c.dps+'/'+next.needDps+'）</div>'
       +'<button class="small" onclick="openSignup(\''+next.id+'\')">報名／點名這場</button>';
-  }else $('nextRaid').innerHTML='<p style="color:#a99f83">還沒有出團，在下面建立第一場，或載入範例看看。</p>';
+  }else $('nextRaid').innerHTML='<p style="color:#c9a582">還沒有出團，在下面建立第一場，或載入範例看看。</p>';
   $('sampleBox').innerHTML=DATA.members.length?'':'<button class="ghost" onclick="loadSample()">載入範例（6 位成員＋一場團本）</button>';
   $('raidList').innerHTML=raids.length?raids.map(r=>{
     const c=raidCounts(r);
-    return '<div class="row"><span><b>'+esc(r.title)+'</b><br><span style="color:#a99f83">首領 '+esc(r.boss)+'｜'+esc(fmtDt(r.datetime))+(r.place?'｜'+esc(r.place):'')+'<br>參加 '+c.join+'/'+r.needTotal+'（坦 '+c.tank+'/'+r.needTank+' 治 '+c.healer+'/'+r.needHealer+' 輸 '+c.dps+'/'+r.needDps+'）請假 '+c.leave+' 候補 '+c.bench+' 到場 '+c.present+' 缺席 '+c.absent+'</span></span>'
+    return '<div class="row"><span><b>'+esc(r.title)+'</b><br><span style="color:#c9a582">首領 '+esc(r.boss)+'｜'+esc(fmtDt(r.datetime))+(r.place?'｜'+esc(r.place):'')+'<br>參加 '+c.join+'/'+r.needTotal+'（坦 '+c.tank+'/'+r.needTank+' 治 '+c.healer+'/'+r.needHealer+' 輸 '+c.dps+'/'+r.needDps+'）請假 '+c.leave+' 候補 '+c.bench+' 到場 '+c.present+' 缺席 '+c.absent+'</span></span>'
       +'<span><button class="small" onclick="openSignup(\''+r.id+'\')">報名點名</button><button class="small ghost" onclick="editRaid(\''+r.id+'\')">編輯</button><button class="small danger" data-t="'+esc(r.title)+'" onclick="deleteRaid(\''+r.id+'\',this.dataset.t)">刪除</button></span></div>';
-  }).join(''):'<p style="color:#a99f83">還沒有出團。</p>';
+  }).join(''):'<p style="color:#c9a582">還沒有出團。</p>';
   // 報名點名
   const cur=DATA.raids.find(r=>r.id===CURRAID);
   $('signupCard').classList.toggle('hidden',!cur);
@@ -399,15 +414,15 @@ function render(){
       const su=DATA.signups.find(s=>s.raidId===cur.id&&s.memberId===m.id);
       const st=su?(su.status==='join'?'參加':su.status==='leave'?'請假':'候補'):'未報名';
       const att=su&&su.attendance?(su.attendance==='present'?'・到場':'・缺席'):'';
-      return '<div class="row"><span><b>'+esc(m.name)+'</b> <span class="'+roleClass(m.role)+'">'+esc(m.className)+'／'+esc(m.role)+'</span> <span style="color:#a99f83">裝等 '+(m.itemLevel||0)+'｜'+st+att+'</span></span>'
+      return '<div class="row"><span><b>'+esc(m.name)+'</b> <span class="'+roleClass(m.role)+'">'+esc(m.className)+'／'+esc(m.role)+'</span> <span style="color:#c9a582">裝等 '+(m.itemLevel||0)+'｜'+st+att+'</span></span>'
         +'<span><button class="small" onclick="signup(\''+m.id+'\',\'join\')">參加</button><button class="small ghost" onclick="signup(\''+m.id+'\',\'leave\')">請假</button><button class="small ghost" onclick="signup(\''+m.id+'\',\'bench\')">候補</button>'
         +'<button class="small ghost" onclick="attendance(\''+m.id+'\',\'present\')">到場</button><button class="small danger" onclick="attendance(\''+m.id+'\',\'absent\')">缺席</button>'
         +(su?'<button class="small ghost" onclick="signupClear(\''+m.id+'\')">清除</button>':'')+'</span></div>';
-    }).join(''):'<p style="color:#a99f83">還沒有成員，先到「成員」新增。</p>';
+    }).join(''):'<p style="color:#c9a582">還沒有成員，先到「成員」新增。</p>';
   }
   $('memberList').innerHTML=DATA.members.length?DATA.members.map(m=>
-    '<div class="row"><span><b>'+esc(m.name)+'</b> <span class="'+roleClass(m.role)+'">'+esc(m.className)+'／'+esc(m.role)+'</span> <span style="color:#a99f83">裝等 '+(m.itemLevel||0)+'</span></span><span><button class="small ghost" onclick="editMember(\''+m.id+'\')">編輯</button><button class="small danger" data-n="'+esc(m.name)+'" onclick="deleteMember(\''+m.id+'\',this.dataset.n)">刪除</button></span></div>').join('')
-    :'<p style="color:#a99f83">還沒有成員，在下面新增。</p>';
+    '<div class="row"><span><b>'+esc(m.name)+'</b> <span class="'+roleClass(m.role)+'">'+esc(m.className)+'／'+esc(m.role)+'</span> <span style="color:#c9a582">裝等 '+(m.itemLevel||0)+'</span></span><span><button class="small ghost" onclick="editMember(\''+m.id+'\')">編輯</button><button class="small danger" data-n="'+esc(m.name)+'" onclick="deleteMember(\''+m.id+'\',this.dataset.n)">刪除</button></span></div>').join('')
+    :'<p style="color:#c9a582">還沒有成員，在下面新增。</p>';
   // 統計
   const rows=DATA.members.map(m=>{
     const sus=DATA.signups.filter(s=>s.memberId===m.id);
@@ -418,8 +433,8 @@ function render(){
     return {m,present,absent,join,rate};
   }).sort((a,b)=>b.absent-a.absent);
   $('statsTable').innerHTML=rows.length?'<table><tr><th>成員</th><th>職業／職責</th><th>報名參加</th><th>到場</th><th>缺席</th><th>出席率</th></tr>'
-    +rows.map(x=>'<tr><td>'+esc(x.m.name)+'</td><td>'+esc(x.m.className)+'／'+esc(x.m.role)+'</td><td>'+x.join+'</td><td class="ok">'+x.present+'</td><td class="late">'+x.absent+'</td><td><b style="color:#f5c542">'+x.rate+'</b></td></tr>').join('')+'</table>'
-    :'<p style="color:#a99f83">還沒有成員。</p>';
+    +rows.map(x=>'<tr><td>'+esc(x.m.name)+'</td><td>'+esc(x.m.className)+'／'+esc(x.m.role)+'</td><td>'+x.join+'</td><td class="ok">'+x.present+'</td><td class="late">'+x.absent+'</td><td><b style="color:#ffc53d">'+x.rate+'</b></td></tr>').join('')+'</table>'
+    :'<p style="color:#c9a582">還沒有成員。</p>';
   const keepA=$('announceRaid').value;
   $('announceRaid').innerHTML=raids.map(r=>'<option value="'+r.id+'">'+esc(fmtDt(r.datetime))+' '+esc(r.title)+'</option>').join('');
   if(keepA&&raids.some(r=>r.id===keepA))$('announceRaid').value=keepA;
@@ -497,13 +512,13 @@ async function loadAdmin(){
     $('adminMain').classList.remove('hidden');
     const v=d.visits;
     $('visitsInfo').innerHTML='<div class="fa-muted">總造訪人次</div><div class="fa-big">'+Number(v.total||0).toLocaleString('zh-TW')+'</div><div class="fa-nums"><span>今天 <b>'+v.today+'</b></span><span>昨天 <b>'+v.yesterday+'</b></span><span>近 7 天 <b>'+v.week+'</b></span></div><div class="fa-muted" style="margin-top:8px">'+(v.since?'開始統計：'+v.since:'')+'（只有總管理看得到，同 IP 一天記一次）</div>'; if($('maintInfo'))$('maintInfo').textContent=d.maintenance?'維修中':'正常';
-    $('notifyInfo').innerHTML='有人註冊公會時寄信通知你：'+(d.notifyEnabled?'<b>已開啟</b>':'<b>未開啟</b><br><span style="color:#a99f83">寄信金鑰或通知信箱還沒設定好，設定後重新整理就會顯示已開啟。</span>');
+    $('notifyInfo').innerHTML='有人註冊公會時寄信通知你：'+(d.notifyEnabled?'<b>已開啟</b>':'<b>未開啟</b><br><span style="color:#c9a582">寄信金鑰或通知信箱還沒設定好，設定後重新整理就會顯示已開啟。</span>');
     const pendingCompanies=d.companies.filter(c=>c.status==='pending');
     $('adminPending').innerHTML=pendingCompanies.length?pendingCompanies.map(c=>adminCompanyCard(c,true)).join('')
-      :'<p style="color:#a99f83">目前沒有待開通申請。</p>';
+      :'<p style="color:#c9a582">目前沒有待開通申請。</p>';
     $('adminResets').innerHTML=d.resetRequests.length?d.resetRequests.map(r=>
       '<div class="row"><span>'+esc(r.companyName)+'・'+esc(r.account)+'（'+esc(r.email)+'）</span><span><button class="small" onclick="adminReset(\''+r.id+'\',true)">核准重設</button><button class="small danger" onclick="adminReset(\''+r.id+'\',false)">拒絕</button></span></div>').join('')
-      :'<p style="color:#a99f83">目前沒有待處理的重設申請。</p>';
+      :'<p style="color:#c9a582">目前沒有待處理的重設申請。</p>';
     $('adminCompanies').innerHTML=d.companies.length?'<h2 class="fa-list-title">🏰 公會列表（共 '+d.companies.length+' 個）</h2>'+d.companies.map(c=>adminCompanyCard(c,false)).join('')
       :'<p class="fa-muted">還沒有公會註冊。</p>';
   }catch(e){/* 未登入就停在登入卡 */}
