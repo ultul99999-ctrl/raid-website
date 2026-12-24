@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: raid-website
+    runtime: node
+    plan: free
+    buildCommand: echo ok
+    startCommand: npm start

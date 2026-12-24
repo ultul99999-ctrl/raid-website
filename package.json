@@ -1,0 +1,1 @@
+{"name":"raid-website","version":"1.0.0","private":true,"description":"公會出團排班表","engines":{"node":">=18"},"scripts":{"start":"node server.js"}}
