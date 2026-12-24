@@ -19,6 +19,9 @@
 label{display:block;margin:10px 0 4px;color:#e8d5bd;font-size:14px}
 input,select,textarea{width:100%;padding:12px;border-radius:14px;border:1px solid #4a2c14;background:#120a05;color:#fff6e8;font-size:16px;font-family:inherit}
 input:focus,select:focus,textarea:focus{outline:2px solid #ff7a1a;border-color:#ff7a1a}
+:root{color-scheme:dark}
+input[type="date"],input[type="datetime-local"],input[type="time"],input[type="month"],input[type="week"]{color-scheme:dark}
+input[type="date"]::-webkit-calendar-picker-indicator,input[type="datetime-local"]::-webkit-calendar-picker-indicator,input[type="time"]::-webkit-calendar-picker-indicator,input[type="month"]::-webkit-calendar-picker-indicator,input[type="week"]::-webkit-calendar-picker-indicator{filter:invert(82%) sepia(32%) saturate(1600%) hue-rotate(359deg) brightness(108%) contrast(104%);opacity:1;cursor:pointer;width:22px;height:22px}
 select{min-height:48px;cursor:pointer}
 button{cursor:pointer;border:0;border-radius:999px;padding:13px 18px;font-size:16px;font-weight:900;background:#ff7a1a;color:#2a1200;width:100%;margin-top:14px;font-family:inherit;box-shadow:0 0 18px rgba(255,122,26,.35)}
 button:active{transform:scale(.98)}
@@ -139,7 +142,7 @@ footer a{color:#ffc53d}
   </div>
   <div class="card hidden" id="forgotCard">
     <h2>忘記密碼</h2>
-    <p style="color:#c9a582;line-height:1.6">重設密碼申請後，臨時密碼會寄到你的註冊信箱。用臨時密碼登入後，到「修改密碼」換成自己的新密碼。</p>
+    <p style="color:#c9a582;line-height:1.6">重設密碼申請後，臨時密碼會寄到你的註冊信箱。用臨時密碼登入後，點右上角「修改密碼」換成自己的新密碼。</p>
     <label>公會名稱</label><select id="fgCompany" onchange="syncCompany(this)"><option value="">選擇公會</option></select>
     <label>帳號</label><input id="fgAccount">
     <label>註冊信箱</label><input id="fgEmail" type="email">
@@ -151,7 +154,7 @@ footer a{color:#ffc53d}
 <div id="appView" class="hidden">
   <div class="card">
     <div class="row" style="border:0;padding:0"><div><b id="whoName"></b> <span class="tag">會長</span><div style="color:#c9a582" id="whoCompany"></div></div>
-    <button class="small ghost" onclick="doLogout()">登出</button></div>
+    <div style="display:flex;gap:8px;align-items:center"><button class="small ghost" onclick="showChangePassword()">修改密碼</button><button class="small ghost" onclick="doLogout()">登出</button></div></div>
     <div class="tabs" style="margin-top:14px">
       <button id="tab-raids" class="on" onclick="showTab('raids')">⚔️ 出團</button>
       <button id="tab-members" onclick="showTab('members')">👥 成員</button>
@@ -207,12 +210,15 @@ footer a{color:#ffc53d}
     </div>
   </div>
 
-  <div class="card"><h2 onclick="toggleCard(this)">🔑 修改密碼 ▾</h2><div class="body">
+  <div id="pane-password" class="hidden">
+    <div class="card"><h2>🔑 修改密碼</h2>
     <label>目前密碼（用臨時密碼登入就填臨時密碼）</label><input id="cpCurrent" type="password">
     <label>新密碼（至少 6 個字）</label><input id="cpPassword" type="password">
     <label>再打一次新密碼</label><input id="cpPassword2" type="password">
     <button onclick="doChangePassword()">修改密碼</button>
-  </div></div>
+    <button class="ghost" onclick="showTab('raids')">返回出團</button>
+    </div>
+  </div>
   <div class="links"><a onclick="installApp()">📱 安裝APP到手機</a></div>
 </div>
 
@@ -237,8 +243,7 @@ footer a{color:#ffc53d}
 </div>
 
 <footer>
-<a href="https://ultul99999-ctrl.github.io/flame-overview/" target="_blank" rel="noopener">🔥 火焰商品總覽</a><br>
-火焰出品・都可以客製化
+<a href="https://ultul99999-ctrl.github.io/flame-overview/" target="_blank" rel="noopener">🔥 火焰商品總覽</a>
 </footer>
 </div>
 
@@ -341,7 +346,16 @@ function showTab(k){
     $('pane-'+x).classList.toggle('hidden',x!==k);
     $('tab-'+x).classList.toggle('on',x===k);
   });
+  $('pane-password').classList.add('hidden');
   if(k==='announce')renderAnnounce();
+}
+function showChangePassword(){
+  ['raids','members','stats','announce'].forEach(x=>{
+    $('pane-'+x).classList.add('hidden');
+    $('tab-'+x).classList.remove('on');
+  });
+  $('pane-password').classList.remove('hidden');
+  $('pane-password').scrollIntoView({behavior:'smooth'});
 }
 async function call(path,body,quiet){
   try{const d=await api(path,body);DATA=d.data;render();if(!quiet)await showOk(d.message);return d;}
@@ -466,7 +480,7 @@ function enterApp(data){
   $('authView').classList.add('hidden');
   $('appView').classList.remove('hidden');
   render();
-  if(data.user.mustChangePassword)showWarn('你目前用的是臨時密碼，請到下方「修改密碼」換成自己的新密碼。');
+  if(data.user.mustChangePassword)showWarn('你目前用的是臨時密碼，請點右上角「修改密碼」換成自己的新密碼。');
 }
 // 總管理
 async function adminLogin(){
