@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>公會出團排班表｜團本報名點名</title>
-<meta name="description" content="公會出團排班表：團本出團、成員報名、點名、缺席統計與出席率。都可以客製化。">
+<meta name="description" content="公會出團排班表：團本出團、成員報名、點名、缺席統計與出席率。">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-192.png">
 <meta name="theme-color" content="#0b0705">
@@ -127,10 +127,10 @@ footer a{color:#ffc53d}
     <label>帳號</label><input id="liAccount" autocomplete="username">
     <label>密碼</label><input id="liPassword" type="password" autocomplete="current-password">
     <button onclick="doLogin()">登入</button>
-    <div class="links"><a onclick="showAuth('register')">註冊公會</a><a onclick="showAuth('forgot')">忘記密碼</a><a onclick="installApp()">安裝APP</a></div>
+    <div class="links"><a href="https://ultul99999-ctrl.github.io/flame-overview/" target="_blank" rel="noopener">🔥 火焰商品總覽</a><a onclick="showAuth('register')">註冊公會</a><a onclick="showAuth('forgot')">忘記密碼</a><a onclick="installApp()">安裝APP</a></div>
   </div>
   <div class="card hidden" id="registerCard">
-    <h2>建立公會（會長）</h2>
+    <h2>註冊公會</h2>
     <label>公會名稱</label><input id="rgCompany">
     <label>會長角色名稱</label><input id="rgOwner">
     <label>帳號（英文或數字）</label><input id="rgAccount" oninput="cleanAccount(this)">
@@ -154,7 +154,7 @@ footer a{color:#ffc53d}
 <div id="appView" class="hidden">
   <div class="card">
     <div class="row" style="border:0;padding:0"><div><b id="whoName"></b> <span class="tag">會長</span><div style="color:#c9a582" id="whoCompany"></div></div>
-    <div style="display:flex;gap:8px;align-items:center"><button class="small ghost" onclick="showChangePassword()">修改密碼</button><button class="small ghost" onclick="doLogout()">登出</button></div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="small ghost" onclick="installApp()">📱 安裝APP到手機</button><button class="small ghost" onclick="showChangePassword()">修改密碼</button><button class="small ghost" onclick="doLogout()">登出</button></div></div>
     <div class="tabs" style="margin-top:14px">
       <button id="tab-raids" class="on" onclick="showTab('raids')">⚔️ 出團</button>
       <button id="tab-members" onclick="showTab('members')">👥 成員</button>
@@ -219,7 +219,6 @@ footer a{color:#ffc53d}
     <button class="ghost" onclick="showTab('raids')">返回出團</button>
     </div>
   </div>
-  <div class="links"><a onclick="installApp()">📱 安裝APP到手機</a></div>
 </div>
 
 <div id="adminView" class="hidden">
@@ -242,9 +241,6 @@ footer a{color:#ffc53d}
   </div>
 </div>
 
-<footer>
-<a href="https://ultul99999-ctrl.github.io/flame-overview/" target="_blank" rel="noopener">🔥 火焰商品總覽</a>
-</footer>
 </div>
 
 <div id="modalBg"><div class="modal">
