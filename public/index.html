@@ -153,10 +153,19 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
 .site-footer a:hover{color:#ffc53d}
 .site-footer a.hot{color:#ff7a1a;font-weight:900}
 .site-footer i{color:#333344;font-style:normal}
-.info-panel{max-width:860px;width:100%;margin:0 auto 18px;background:#15151d;border:1px solid #333344;border-radius:22px;padding:24px 28px;color:#d7dce8;line-height:1.85;white-space:pre-line}
-.info-panel h2{margin:0 0 10px;color:#ffc53d;font-size:24px}
+.info-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;z-index:98;padding:18px;animation:fade .2s}.info-bg.show{display:flex}
+.info-panel{position:relative;max-width:640px;width:100%;max-height:86vh;overflow:auto;background:#15151d;border:1px solid #ffc53d;border-radius:24px;padding:28px;color:#d7dce8;line-height:1.85;white-space:pre-line;box-shadow:0 0 40px rgba(255,122,26,.35);animation:pop .28s cubic-bezier(.2,1.6,.4,1)}
+.info-panel h2{margin:0 36px 10px 0;color:#ffc53d;font-size:24px}
 .info-panel a{color:#ffc53d}
-.info-close{width:auto;padding:9px 22px;margin-top:16px}
+.info-close{width:100%;padding:12px;margin-top:20px}
+.info-x{position:absolute;top:14px;right:14px;width:38px;height:38px;padding:0;border-radius:50%;background:#262633;color:#fff;font-size:20px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;justify-content:center;margin-top:14px;white-space:normal}
+.flowstep{flex:1 1 130px;max-width:165px;background:linear-gradient(180deg,#23202e,#17161f);border:1px solid #4a3f2a;border-radius:14px;padding:14px 10px;text-align:center;line-height:1.55}
+.flowstep .ic{font-size:28px;line-height:1.2}
+.flowstep .no{display:inline-block;background:#ffc53d;color:#1a1405;font-weight:900;border-radius:999px;padding:1px 10px;font-size:13px;margin:6px 0}
+.flowstep .tx{font-size:15px;font-weight:700}
+.flowarrow{align-self:center;color:#ffc53d;font-weight:900;font-size:20px}
+@media(max-width:640px){.flow{flex-direction:column;align-items:center}.flowstep{width:100%;max-width:320px;flex:none}.flowarrow{transform:rotate(90deg)}}
 @media(max-width:900px){
  body.auth-mode .wrap{padding:0 16px 22px}
  .landing{grid-template-columns:1fr;gap:26px;padding:34px 0 24px}
@@ -260,7 +269,7 @@ body.app-mode .wrap{max-width:none;padding:0}
   </div>
   </section>
  </div>
- <div id="infoPanel" class="info-panel hidden"><h2 id="infoTitle"></h2><div id="infoBody"></div><button class="info-close" onclick="hideInfo()">關閉</button></div>
+ <div id="infoBg" class="info-bg" onclick="if(event.target===this)hideInfo()"><div class="info-panel"><button class="info-x" onclick="hideInfo()" aria-label="關閉">×</button><h2 id="infoTitle"></h2><div id="infoBody"></div><button class="info-close" onclick="hideInfo()">關閉</button></div></div>
  <footer class="site-footer"><a class="hot" href="https://ultul99999-ctrl.github.io/flame-overview/" target="_blank" rel="noopener">火焰商品總覽</a><i>|</i><a onclick="showInfo('core')">核心用法</a><i>|</i><a onclick="showInfo('features')">功能說明</a><i>|</i><a onclick="showInfo('contact')">聯絡我們</a><i>|</i><a onclick="showInfo('pricing')">收費方式</a><i>|</i><a onclick="showInfo('terms')">服務條款</a><i>|</i><a onclick="showInfo('privacy')">隱私權政策</a><i>|</i><a onclick="showInfo('refund')">退款政策</a><i>|</i><a onclick="installApp()">安裝APP</a></footer>
 </div>
 
@@ -472,7 +481,7 @@ function applyJoinGuild(){
 }
 
 const INFO={
-core:['核心用法','魔獸世界公會團本這樣排：\n\n1. 會長點「註冊公會」送出申請，等開通後用申請帳號登入。\n2. 到「成員」新增角色，選職業、坦克／治療／輸出定位，填裝等。\n3. 到「出團」建立團本，填首領、集合時間地點、總人數與坦克／治療／輸出名額。\n4. 依名單標記報名、候補、請假，下一團大卡會顯示進度與缺額。\n5. 開打前點名到場／缺席，統計出席率，誰常缺席一目了然。\n6. 到「公告」一鍵複製，貼到公會頻道，或在設置填 DC Webhook 後按「傳到 DC」自動傳到 Discord 頻道。'],
+core:['核心用法','<p style="text-align:center;color:#a99f83">魔獸世界公會團本，照這個流程排就對了。</p><div class="flow"><div class="flowstep"><div class="ic">🏰</div><div class="no">第 1 步</div><div class="tx">會長註冊公會，等開通後登入</div></div><div class="flowarrow">➜</div><div class="flowstep"><div class="ic">👥</div><div class="no">第 2 步</div><div class="tx">新增成員：職業、坦克／治療／輸出、裝等</div></div><div class="flowarrow">➜</div><div class="flowstep"><div class="ic">⚔️</div><div class="no">第 3 步</div><div class="tx">建立出團：首領、集合時間、坦補輸出名額</div></div><div class="flowarrow">➜</div><div class="flowstep"><div class="ic">📝</div><div class="no">第 4 步</div><div class="tx">標記報名／候補／請假，看進度與缺額</div></div><div class="flowarrow">➜</div><div class="flowstep"><div class="ic">📋</div><div class="no">第 5 步</div><div class="tx">開打前點名到場／缺席，統計出席率</div></div><div class="flowarrow">➜</div><div class="flowstep"><div class="ic">📣</div><div class="no">第 6 步</div><div class="tx">公告一鍵複製，或傳到 DC 頻道</div></div></div>'],
 features:['功能說明','・下一團大卡：首領、集合時間、報名進度與坦補輸出缺額\n・成員名單：13 種魔獸職業、定位、裝等\n・五種狀態：報名、候補、請假、到場、缺席\n・缺席統計與出席率\n・公告依定位分組，一鍵複製或傳到 DC（Discord）\n・手機可安裝到主畫面，資料長期保存\n・都可以客製化，依公會需求調整'],
 contact:['聯絡我們','官方 LINE：@036wntvk\n加好友：https://line.me/R/ti/p/@036wntvk\n\n註冊開通、客製化或其他商品問題，都可以加官方 LINE 詢問。'],
 pricing:['收費方式','公會出團排班表目前全部免費，試用版免費用。\n\n之後若開始收費，會先公告再實施，不會自動扣款。都可以客製化，需求請加官方 LINE @036wntvk 詢問。'],
@@ -480,8 +489,9 @@ terms:['服務條款','使用本系統即同意：\n・註冊資料請填正確�
 privacy:['隱私權政策','我們只收集註冊與使用所需資料：公會名稱、會長角色名稱、帳號、信箱與出團排班紀錄。\n\n資料只用於開通帳號、寄送通知與提供排班功能，不會販售給第三方。密碼以加密方式保存，管理員看不到你的密碼。\n\n要刪除公會資料，請加官方 LINE @036wntvk 聯絡。'],
 refund:['退款政策','目前全部免費，沒有收費就沒有退款問題。\n\n之後若推出付費方案，退款方式會在收費公告時一併說明；客製化服務依雙方約定辦理。']
 };
-function showInfo(k){const d=INFO[k];if(!d)return;$('infoTitle').textContent=d[0];$('infoBody').textContent=d[1];$('infoPanel').classList.remove('hidden');$('infoPanel').scrollIntoView({behavior:'smooth'});}
-function hideInfo(){$('infoPanel').classList.add('hidden');}
+function showInfo(k){const d=INFO[k];if(!d)return;$('infoTitle').textContent=d[0];if(k==='core'){$('infoBody').innerHTML=d[1];}else{$('infoBody').textContent=d[1];}$('infoBg').classList.add('show');}
+function hideInfo(){$('infoBg').classList.remove('show');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideInfo();});
 const COMPANY_SELECTS=['liCompany','fgCompany'];
 function syncCompany(el){
   COMPANY_SELECTS.forEach(id=>{if(id!==el.id)$(id).value=el.value;});
