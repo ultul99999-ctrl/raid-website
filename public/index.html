@@ -111,7 +111,7 @@ footer a{color:#ffc53d}
 </head>
 <body>
 <div class="wrap">
-<div class="hero">
+<div class="hero" id="heroBlock">
 <img class="hero-art" src="/hero.webp" alt="Q版魔獸角色專屬動作">
 <div class="hero-sub">魔獸團本排班</div>
 </div>
@@ -552,6 +552,7 @@ async function adminMaintenance(on){
 }
 (async()=>{
   if(location.pathname==='/admin'){
+    $('heroBlock').classList.add('hidden');
     $('authView').classList.add('hidden');
     $('adminView').classList.remove('hidden');
     loadAdmin();return;
