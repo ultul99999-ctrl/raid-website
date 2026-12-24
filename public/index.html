@@ -248,7 +248,7 @@ body.app-mode .wrap{max-width:none;padding:0}
   </div>
   <div class="card hidden" id="forgotCard">
     <h2>忘記密碼</h2>
-    <p style="color:#c9a582;line-height:1.6">重設密碼申請後，臨時密碼會寄到你的註冊信箱。用臨時密碼登入後，點左側選單「修改密碼」換成自己的新密碼。</p>
+    <p style="color:#c9a582;line-height:1.6">重設密碼申請後，臨時密碼會寄到你的註冊信箱。用臨時密碼登入後，到左側選單「設置」裡點「修改密碼」換成自己的新密碼。</p>
     <label>公會名稱</label><select id="fgCompany" onchange="syncCompany(this)"><option value="">選擇公會</option></select>
     <label>帳號</label><input id="fgAccount">
     <label>註冊信箱</label><input id="fgEmail" type="email">
@@ -276,8 +276,6 @@ body.app-mode .wrap{max-width:none;padding:0}
       <button id="tab-announce" onclick="showTab('announce')"><span class="side-ico">📣</span><span>公告</span></button>
       <div class="side-section">公會管理</div>
       <button id="tab-settings" onclick="showTab('settings')"><span class="side-ico">⚙️</span><span>設置</span></button>
-      <button class="side-action" onclick="installApp()"><span class="side-ico">📱</span><span>安裝APP</span></button>
-      <button id="tab-password" class="side-action" onclick="showChangePassword()"><span class="side-ico">🔑</span><span>修改密碼</span></button>
       <button class="side-action" onclick="doLogout()"><span class="side-ico">🚪</span><span>登出</span></button>
     </nav>
   </aside>
@@ -692,7 +690,7 @@ function enterApp(data){
   $('appView').classList.remove('hidden');
   render();
   showTab('hall');
-  if(data.user.mustChangePassword)showWarn('你目前用的是臨時密碼，請點左側選單「修改密碼」換成自己的新密碼。');
+  if(data.user.mustChangePassword)showWarn('你目前用的是臨時密碼，請到左側選單「設置」裡點「修改密碼」換成自己的新密碼。');
 }
 // 總管理
 async function adminLogin(){
