@@ -115,7 +115,7 @@ body.auth-mode{background:#08080d}
 body.auth-mode .wrap{max-width:620px;padding-top:28px}
 .auth-card{background:#15151d;border:1px solid #262633;border-radius:28px;padding:38px 30px 30px;margin:14px 0;box-shadow:0 18px 50px rgba(0,0,0,.65)}
 .auth-head{text-align:center;margin-bottom:30px}
-.auth-flame{line-height:1;width:72px;height:72px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 62%,rgba(120,38,8,.85) 0,rgba(52,16,6,.55) 55%,rgba(23,6,4,.15) 100%);border:1.5px solid rgba(200,84,28,.65);border-radius:18px;box-shadow:0 0 36px rgba(255,90,0,.20),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 26px rgba(255,80,0,.13)}.auth-flame img{width:66px;height:66px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(255,122,26,.45))}
+.auth-flame{line-height:1;width:72px;height:72px;margin:0 auto;display:flex;align-items:center;justify-content:center;background:none;border:none;box-shadow:none}.auth-flame img{width:66px;height:66px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(255,106,0,.60))}
 .auth-title{margin:14px 0 8px;color:#fff;font-size:42px;font-weight:900;letter-spacing:.5px;line-height:1.1}
 .auth-sub{color:#8a93a6;font-size:16px;letter-spacing:.55em;text-indent:.55em}
 .auth-card .card{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
@@ -144,7 +144,7 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
 #authView{background:transparent;border:0;box-shadow:none;padding:0;margin:0;flex:1;display:flex;flex-direction:column}
 .landing{flex:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px;padding:48px 24px 36px}
 .brand{display:flex;align-items:center;gap:28px;justify-content:center}
-.brand-flame{line-height:1;width:166px;height:166px;flex:0 0 166px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 62%,rgba(120,38,8,.85) 0,rgba(52,16,6,.55) 55%,rgba(23,6,4,.15) 100%);border:1.5px solid rgba(200,84,28,.65);border-radius:38px;box-shadow:0 0 55px rgba(255,90,0,.22),inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 40px rgba(255,80,0,.14)}.brand-flame img{width:154px;height:154px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(255,122,26,.45))}
+.brand-flame{line-height:1;width:166px;height:166px;flex:0 0 166px;display:flex;align-items:center;justify-content:center;background:none;border:none;box-shadow:none}.brand-flame img{width:154px;height:154px;object-fit:contain;filter:drop-shadow(0 0 22px rgba(255,106,0,.60))}
 .brand h1{margin:0;color:#ffc53d;font-size:68px;line-height:1.05;font-weight:900;text-shadow:0 0 26px rgba(255,166,0,.35);white-space:nowrap}
 .brand p{margin:16px 0 0;color:#aeb8cc;font-size:21px;letter-spacing:.08em}
 .login-panel{width:100%;max-width:520px;justify-self:end;background:#15151d;border:1px solid #262633;border-radius:28px;padding:38px 34px 30px;box-shadow:0 18px 50px rgba(0,0,0,.65)}
@@ -161,7 +161,7 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
  body.auth-mode .wrap{padding:0 16px 22px}
  .landing{grid-template-columns:1fr;gap:26px;padding:34px 0 24px}
  .brand{flex-direction:column;text-align:center;gap:8px}
- .brand-flame{width:118px;height:118px;flex-basis:118px;border-radius:28px}.brand-flame img{width:108px;height:108px}
+ .brand-flame{width:118px;height:118px;flex-basis:118px}.brand-flame img{width:108px;height:108px}
  .brand h1{font-size:46px}
  .brand p{font-size:17px;margin-top:8px}
  .login-panel{justify-self:center;padding:30px 20px 24px}
@@ -224,10 +224,10 @@ body.app-mode .wrap{max-width:none;padding:0}
 
 <div id="authView" class="auth-card">
  <div class="landing">
-  <section class="brand"><div class="brand-flame"><img src="/flame-brand.png?v=20261224-userflame3" alt="火焰"></div><div><h1>Flame Core</h1><p>線上遊戲公會出團排班系統</p></div></section>
+  <section class="brand"><div class="brand-flame"><img src="/flame-brand.png?v=20261224-origglow" alt="火焰"></div><div><h1>Flame Core</h1><p>線上遊戲公會出團排班系統</p></div></section>
   <section class="login-panel">
   <div class="auth-head">
-    <div class="auth-flame"><img src="/flame-brand.png?v=20261224-userflame3" alt="火焰"></div>
+    <div class="auth-flame"><img src="/flame-brand.png?v=20261224-origglow" alt="火焰"></div>
     <div class="auth-title">Flame Core</div>
     <div class="auth-sub">公會出團排班表</div>
   </div>
@@ -268,7 +268,7 @@ body.app-mode .wrap{max-width:none;padding:0}
  <div class="app-shell">
   <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
   <aside class="sidebar" id="sidebar">
-    <div class="side-brand"><div class="side-flame"><img src="/flame-brand.png?v=20261224-userflame3" alt="火焰"></div><div><div class="side-guild" id="sideGuild">公會出團排班表</div><div class="side-leader">會長：<span id="whoName"></span></div></div></div>
+    <div class="side-brand"><div class="side-flame"><img src="/flame-brand.png?v=20261224-origglow" alt="火焰"></div><div><div class="side-guild" id="sideGuild">公會出團排班表</div><div class="side-leader">會長：<span id="whoName"></span></div></div></div>
     <nav class="side-nav">
       <button id="tab-hall" class="on" onclick="showTab('hall')"><span class="side-ico">🏛️</span><span>公會大廳</span></button>
       <div class="side-section">個人功能</div>
