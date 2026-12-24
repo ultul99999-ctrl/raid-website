@@ -46,6 +46,7 @@ if (!Array.isArray(c.users)) c.users = [];
 if (!Array.isArray(c.members)) c.members = [];
 if (!Array.isArray(c.raids)) c.raids = [];
 if (!Array.isArray(c.signups)) c.signups = [];
+if (typeof c.discordWebhook !== 'string') c.discordWebhook = '';
 });
 }
 function loadFile() {
@@ -218,11 +219,50 @@ return { id: u.id, account: u.account, name: u.name, email: u.email || '', role:
 }
 function mePayload(company, user) {
 return {
-company: { id: company.id, name: company.name, expiresAt: company.expiresAt || null, neverExpire: !!company.neverExpire },
+company: { id: company.id, name: company.name, expiresAt: company.expiresAt || null, neverExpire: !!company.neverExpire, discordWebhook: company.discordWebhook || '' },
 user: publicUser(user), today: taipeiNow(),
 members: company.members, raids: company.raids, signups: company.signups,
 classes: CLASSES, roles: ROLES
 };
+}
+
+
+// Discord Webhook 通知（每公會自己填，存資料庫；伺服器轉送避免跨域）
+function discordWebhookError(v) {
+const url = String(v || '').trim();
+if (!url) return '';
+if (/^https:\/\/(discord\.com|discordapp\.com|canary\.discord\.com|ptb\.discord\.com)\/api\/webhooks\/\d+\/[\w-]+$/.test(url)) return '';
+// 本機實測用：只有環境變數開啟時才允許本機假 Webhook，正式站不開
+if (process.env.DISCORD_WEBHOOK_ALLOW_LOCAL === '1' && /^http:\/\/(127\.0\.0\.1|localhost):\d+\/[\w\/-]+$/.test(url)) return '';
+return '這不是正確的 Discord Webhook 網址，請到 DC 伺服器設定→整合→Webhook 複製完整網址';
+}
+async function sendDiscord(company, text) {
+const url = String(company.discordWebhook || '').trim();
+if (!url) return { ok: false, error: '還沒設定 DC 通知，請先到「設置」填 Discord Webhook 網址' };
+let content = String(text || '').trim();
+if (!content) return { ok: false, error: '沒有要傳到 DC 的內容' };
+// 每則 DC 通知最後都附可直接點開的網站網址；內容太長時先截正文，保留完整連結
+const siteUrl = SITE_URL.replace(/\/+$/, '');
+const footer = '\n\n👉 點這裡進公會出團排班表：' + siteUrl;
+const body = content.slice(0, 2000 - footer.length);
+content = body.includes(siteUrl) ? content.slice(0, 2000) : body.trimEnd() + footer;
+try {
+const r = await fetch(url, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ content, username: '公會出團排班表' }),
+signal: AbortSignal.timeout(8000)
+});
+if (r.status === 204 || r.ok) return { ok: true };
+const d = await r.text().catch(() => '');
+console.error('DC 通知失敗：', r.status, String(d).slice(0, 200));
+if (r.status === 404) return { ok: false, error: '傳到 DC 失敗：Webhook 已失效或被刪掉，請到 DC 重新複製一個新的填進設置' };
+if (r.status === 429) return { ok: false, error: '傳到 DC 失敗：傳太快被 DC 擋下，等一下再試' };
+return { ok: false, error: '傳到 DC 失敗（DC 回應 ' + r.status + '），請確認 Webhook 網址與頻道還在' };
+} catch (e) {
+console.error('DC 通知失敗：', e.message);
+return { ok: false, error: '傳到 DC 失敗：連不上 Discord，請稍後再試' };
+}
 }
 
 const MAINTENANCE_HTML = '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>目前維修中</title></head><body style="margin:0;background:#0b0b10;color:#f2ead8;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center"><div><div style="font-size:64px">🔧</div><h1 style="color:#f5c542">目前維修中，請稍後</h1><p style="color:#a99f83">網站正在更新，幾分鐘後就會恢復。<br>這頁會自動重新整理，不用一直按。</p></div></body></html>';
@@ -293,7 +333,7 @@ const owner = { id: id(), account, name: ownerName, email, role: 'owner', status
 setPw(owner, pw);
 const company = {
 id: id(), name: companyName, status: 'pending', neverExpire: false, expiresAt: null,
-users: [owner], members: [], raids: [], signups: [], createdAt: new Date().toISOString()
+users: [owner], members: [], raids: [], signups: [], discordWebhook: '', createdAt: new Date().toISOString()
 };
 root.companies.push(company); save();
 sendMail(email, '已收到你的公會註冊申請，請等開通',
@@ -441,6 +481,39 @@ if(attendance) su.status='join';
 save();
 const member=c.members.find(x=>x.id===b.memberId);
 return done('點名完成：'+(member?member.name:'成員')+' '+(attendance==='present'?'到場':attendance==='absent'?'缺席':'未點名')+'。');
+}
+
+if (p === '/api/company/discord-save') {
+const webhook = String(b.webhook || '').trim();
+const err = discordWebhookError(webhook);
+if (err) return sendJson(res, 400, { error: err });
+c.discordWebhook = webhook; save();
+return done(webhook ? 'DC 通知已儲存，按「傳測試訊息到 DC」確認頻道收得到。' : 'DC 通知已清除，不會再傳到 DC。');
+}
+if (p === '/api/company/discord-test') {
+const r = await sendDiscord(c, '🔥【公會出團排班表】DC 通知測試成功！\n公會：' + c.name + '\n之後建立出團、公告按「傳到 DC」，就會傳到這個頻道。');
+if (!r.ok) return sendJson(res, 400, { error: r.error });
+return done('測試訊息已傳到 DC，請到頻道確認有沒有收到。');
+}
+if (p === '/api/company/discord-send') {
+let text = String(b.text || '').trim();
+if (!text && b.raidId) {
+const raid = c.raids.find(x => x.id === b.raidId);
+if (!raid) return sendJson(res, 400, { error: '找不到這場出團' });
+const sus = c.signups.filter(x => x.raidId === raid.id);
+const join = sus.filter(x => x.status === 'join');
+const names = st => sus.filter(x => x.status === st).map(x => { const m = c.members.find(y => y.id === x.memberId); return m ? m.name + '（' + m.className + '/' + m.role + '）' : ''; }).filter(Boolean).join('、') || '（尚無）';
+text = '【公會出團公告】' + c.name + '\n團本：' + raid.title + '\n首領：' + raid.boss + '\n集合時間：' + String(raid.datetime).replace('T', ' ').slice(0, 16) + '\n'
++ (raid.place ? '集合地點：' + raid.place + '\n' : '')
++ '需要人數：' + raid.needTotal + ' 人（坦克 ' + raid.needTank + '／治療 ' + raid.needHealer + '／輸出 ' + raid.needDps + '）\n'
++ '已報名參加：' + join.length + ' 人，還缺 ' + Math.max(0, raid.needTotal - join.length) + ' 人\n'
++ '參加名單：' + names('join') + '\n請假：' + names('leave') + '\n候補：' + names('bench') + '\n'
++ (raid.note ? '備註：' + raid.note + '\n' : '')
++ '請準時集合，無法到場請提早請假。';
+}
+const r = await sendDiscord(c, text);
+if (!r.ok) return sendJson(res, 400, { error: r.error });
+return done('已傳到 DC，請到頻道確認。');
 }
 if (p === '/api/company/sample') {
 if (c.members.length) return sendJson(res, 400, { error: '已經有成員了，不用載入範例' });
