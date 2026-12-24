@@ -165,6 +165,52 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
  .site-footer{gap:10px 14px;font-size:14px}
  .site-footer i{display:none}
 }
+
+/* 火焰分寶同款登入後版面 */
+body.app-mode{background:#0d0d12}
+body.app-mode .wrap{max-width:none;padding:0}
+.app-shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:#111118;border-right:1px solid #262633;padding:18px 14px 22px;overflow-y:auto;z-index:40;transition:transform .25s}
+.side-brand{display:flex;gap:10px;align-items:center;padding:2px 6px 16px;border-bottom:1px solid #262633;margin-bottom:14px}
+.side-flame{font-size:38px;line-height:1;filter:drop-shadow(0 0 14px rgba(255,122,26,.9))}
+.side-guild{color:#ffc53d;font-size:21px;font-weight:900;line-height:1.25;word-break:break-word}
+.side-leader{color:#8a93a6;font-size:13px;margin-top:3px}
+.side-section{color:#8a93a6;font-size:13px;margin:18px 8px 7px}
+.side-nav{display:flex;flex-direction:column;gap:4px}
+.side-nav button{width:100%;margin:0;padding:9px 12px;border-radius:10px;background:transparent;color:#e8eaf2;box-shadow:none;text-align:left;font-size:16px;font-weight:700;display:flex;align-items:center;gap:11px}
+.side-nav button:hover{background:#1d1d28}
+.side-nav button.on{background:#0b7a55;color:#fff}
+.side-ico{flex:0 0 30px;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1;background:#1d1d28;border:1px solid #2e2e3d;border-radius:9px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+.side-nav button.on .side-ico{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.28)}
+.side-nav button:hover .side-ico{border-color:#4a3a22;box-shadow:0 0 0 1px rgba(255,197,61,.18),0 0 12px rgba(255,122,26,.18)}
+.side-nav button.side-action{color:#aeb8cc}
+.app-main{margin-left:244px;padding:30px 34px 60px;max-width:1180px}
+.app-topbar{display:none}
+.hall-title{margin:0 0 20px;font-size:34px;color:#fff6e8}
+#appView .card{background:#17171f;border:1px solid #2a2a35;border-radius:16px;box-shadow:none}
+#appView .card h2{color:#fff6e8}
+#appView input,#appView select,#appView textarea{background:#101017;border-color:#333344;color:#fff6e8;border-radius:10px}
+#appView .row{border-bottom-color:#2a2a35}
+.announce-card{padding:20px 22px}
+.latest-tag{display:inline-block;background:#ffc53d;color:#2a1200;border-radius:7px;padding:3px 12px;font-size:13px;font-weight:900;margin-bottom:12px}
+.announce-card h2{margin:0 0 10px!important}
+.announce-text{color:#d7dce8;line-height:1.75;white-space:pre-line}
+.hall-stats{color:#8a93a6;font-size:14px;margin-top:12px}
+.hall-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hall-tabs button{flex:1;min-width:104px;margin:0;background:#101017;color:#aeb8cc;border:1px solid #2a2a35;box-shadow:none;border-radius:10px}
+.hall-tabs button.on{background:linear-gradient(180deg,#ffb03a,#ff7a1a);color:#2a1200;border-color:#ff7a1a}
+.sidebar-overlay{display:none}
+@media(max-width:860px){
+ .sidebar{transform:translateX(-105%);box-shadow:18px 0 40px rgba(0,0,0,.55)}
+ .sidebar.open{transform:translateX(0)}
+ .sidebar-overlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:39;opacity:0;pointer-events:none;transition:opacity .25s}
+ .sidebar-overlay.show{opacity:1;pointer-events:auto}
+ .app-main{margin-left:0;padding:16px 14px 50px}
+ .app-topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+ .menu-btn{width:auto;margin:0;padding:9px 14px;border-radius:10px;background:#17171f;color:#ffc53d;border:1px solid #333344;box-shadow:none}
+ .app-topbar b{color:#ffc53d;font-size:19px}
+ .hall-title{font-size:28px}
+}
 </style>
 </head>
 <body class="auth-mode">
@@ -202,7 +248,7 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
   </div>
   <div class="card hidden" id="forgotCard">
     <h2>忘記密碼</h2>
-    <p style="color:#c9a582;line-height:1.6">重設密碼申請後，臨時密碼會寄到你的註冊信箱。用臨時密碼登入後，點右上角「修改密碼」換成自己的新密碼。</p>
+    <p style="color:#c9a582;line-height:1.6">重設密碼申請後，臨時密碼會寄到你的註冊信箱。用臨時密碼登入後，點左側選單「修改密碼」換成自己的新密碼。</p>
     <label>公會名稱</label><select id="fgCompany" onchange="syncCompany(this)"><option value="">選擇公會</option></select>
     <label>帳號</label><input id="fgAccount">
     <label>註冊信箱</label><input id="fgEmail" type="email">
@@ -216,19 +262,50 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
 </div>
 
 <div id="appView" class="hidden">
-  <div class="card">
-    <div class="row" style="border:0;padding:0"><div><b id="whoName"></b> <span class="tag">會長</span><div style="color:#c9a582" id="whoCompany"></div></div>
-    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="small ghost" onclick="installApp()">📱 安裝APP到手機</button><button class="small ghost" onclick="showChangePassword()">修改密碼</button><button class="small ghost" onclick="doLogout()">登出</button></div></div>
-    <div class="tabs" style="margin-top:14px">
-      <button id="tab-raids" class="on" onclick="showTab('raids')">⚔️ 出團</button>
-      <button id="tab-members" onclick="showTab('members')">👥 成員</button>
-      <button id="tab-stats" onclick="showTab('stats')">📊 統計</button>
-      <button id="tab-announce" onclick="showTab('announce')">📣 公告</button>
+ <div class="app-shell">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="side-brand"><div class="side-flame">🔥</div><div><div class="side-guild" id="sideGuild">公會出團排班表</div><div class="side-leader">會長：<span id="whoName"></span></div></div></div>
+    <nav class="side-nav">
+      <button id="tab-hall" class="on" onclick="showTab('hall')"><span class="side-ico">🏛️</span><span>公會大廳</span></button>
+      <div class="side-section">個人功能</div>
+      <button id="tab-raids" onclick="showTab('raids')"><span class="side-ico">⚔️</span><span>出團</span></button>
+      <button id="tab-members" onclick="showTab('members')"><span class="side-ico">👥</span><span>成員</span></button>
+      <button id="tab-checkin" onclick="showCheckin()"><span class="side-ico">📋</span><span>點名</span></button>
+      <button id="tab-stats" onclick="showTab('stats')"><span class="side-ico">📊</span><span>出席率</span></button>
+      <button id="tab-announce" onclick="showTab('announce')"><span class="side-ico">📣</span><span>公告</span></button>
+      <div class="side-section">公會管理</div>
+      <button id="tab-settings" onclick="showTab('settings')"><span class="side-ico">⚙️</span><span>設置</span></button>
+      <button class="side-action" onclick="installApp()"><span class="side-ico">📱</span><span>安裝APP</span></button>
+      <button id="tab-password" class="side-action" onclick="showChangePassword()"><span class="side-ico">🔑</span><span>修改密碼</span></button>
+      <button class="side-action" onclick="doLogout()"><span class="side-ico">🚪</span><span>登出</span></button>
+    </nav>
+  </aside>
+  <main class="app-main">
+    <div class="app-topbar"><button class="menu-btn" onclick="openSidebar()">☰ 選單</button><b id="topGuild">公會出團排班表</b></div>
+    <div id="pane-hall">
+      <h1 class="hall-title"><span id="hallGuild"></span> 公會大廳</h1>
+      <div class="card announce-card">
+        <span class="latest-tag">最新動態</span>
+        <h2>📣 公會公告</h2>
+        <div class="announce-text" id="hallAnnounce">歡迎各位的加入，大家好！</div>
+        <div class="hall-stats" id="hallStats"></div>
+      </div>
+      <div class="card" id="nextRaidCard"><h2>⚔️ 下一團</h2><div id="nextRaid"></div></div>
+      <div class="card">
+        <h2>📋 下一團報名狀態</h2>
+        <div class="hall-tabs">
+          <button id="hallTab-join" class="on" onclick="setHallFilter('join')">✅ 參加</button>
+          <button id="hallTab-bench" onclick="setHallFilter('bench')">🪑 候補</button>
+          <button id="hallTab-leave" onclick="setHallFilter('leave')">🙋 請假</button>
+          <button id="hallTab-none" onclick="setHallFilter('none')">⏳ 未報名</button>
+        </div>
+        <div id="hallSignupList"></div>
+      </div>
     </div>
-  </div>
 
-  <div id="pane-raids">
-    <div class="card" id="nextRaidCard"><h2>⚔️ 下一團</h2><div id="nextRaid"></div></div>
+  <div id="pane-raids" class="hidden">
+    <h1 class="hall-title">⚔️ 出團</h1>
     <div class="card"><h2>📅 團本出團列表</h2><div id="raidList"></div>
       <h3 style="color:#ffc53d" id="raidFormTitle">建立出團</h3>
       <input type="hidden" id="raidId">
@@ -249,6 +326,7 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
   </div>
 
   <div id="pane-members" class="hidden">
+    <h1 class="hall-title">👥 成員</h1>
     <div class="card"><h2>👥 成員名單</h2><div id="memberList"></div>
       <h3 style="color:#ffc53d" id="memberFormTitle">新增成員</h3>
       <input type="hidden" id="memberId">
@@ -262,11 +340,13 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
   </div>
 
   <div id="pane-stats" class="hidden">
+    <h1 class="hall-title">📊 出席率</h1>
     <div class="card"><h2>📊 缺席統計與出席率</h2><div id="statsTable" style="overflow-x:auto"></div>
     <p style="color:#c9a582;line-height:1.6">出席率＝到場次數 ÷（到場＋缺席）次數。還沒點名的不算。</p></div>
   </div>
 
   <div id="pane-announce" class="hidden">
+    <h1 class="hall-title">📣 公告</h1>
     <div class="card"><h2>📣 公告文字複製</h2>
       <label>選一場出團</label><select id="announceRaid" onchange="renderAnnounce()"></select>
       <label>公告內容（複製貼到公會群組）</label><textarea id="announceText" readonly></textarea>
@@ -274,15 +354,30 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
     </div>
   </div>
 
+  <div id="pane-settings" class="hidden">
+    <h1 class="hall-title">⚙️ 設置</h1>
+    <div class="card"><h2>公會資料</h2>
+      <div class="row"><span>公會名稱</span><b id="settingGuild"></b></div>
+      <div class="row"><span>會長</span><b id="settingLeader"></b></div>
+      <div class="row"><span>使用期限</span><b id="whoCompany"></b></div>
+      <button onclick="installApp()">📱 安裝APP到手機</button>
+      <button class="ghost" onclick="showChangePassword()">🔑 修改密碼</button>
+      <button class="ghost" onclick="doLogout()">🚪 登出</button>
+    </div>
+  </div>
+
   <div id="pane-password" class="hidden">
+    <h1 class="hall-title">🔑 修改密碼</h1>
     <div class="card"><h2>🔑 修改密碼</h2>
     <label>目前密碼（用臨時密碼登入就填臨時密碼）</label><input id="cpCurrent" type="password">
     <label>新密碼（至少 6 個字）</label><input id="cpPassword" type="password">
     <label>再打一次新密碼</label><input id="cpPassword2" type="password">
     <button onclick="doChangePassword()">修改密碼</button>
-    <button class="ghost" onclick="showTab('raids')">返回出團</button>
+    <button class="ghost" onclick="showTab('hall')">返回公會大廳</button>
     </div>
   </div>
+  </main>
+ </div>
 </div>
 
 <div id="adminView" class="hidden">
@@ -313,7 +408,7 @@ body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;displ
 </div></div>
 
 <script>
-let DATA=null, deferredInstall=null, CURRAID='';
+let DATA=null, deferredInstall=null, CURRAID='', NEXTRAIDID='', HALLFILTER='join';
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 const $=id=>document.getElementById(id);
@@ -414,22 +509,28 @@ async function doForgot(){
   }catch(e){showWarn(e.message);}
 }
 async function doLogout(){try{await api('/api/logout',{});}catch(e){}location.reload();}
-function showTab(k){
-  ['raids','members','stats','announce'].forEach(x=>{
-    $('pane-'+x).classList.toggle('hidden',x!==k);
-    $('tab-'+x).classList.toggle('on',x===k);
+function openSidebar(){$('sidebar').classList.add('open');$('sidebarOverlay').classList.add('show');}
+function closeSidebar(){$('sidebar').classList.remove('open');$('sidebarOverlay').classList.remove('show');}
+function showTab(k,navKey){
+  const panes=['hall','raids','members','stats','announce','settings','password'];
+  panes.forEach(x=>$('pane-'+x).classList.toggle('hidden',x!==k));
+  ['hall','raids','members','checkin','stats','announce','settings','password'].forEach(x=>{
+    const el=$('tab-'+x);if(el)el.classList.toggle('on',x===(navKey||k));
   });
-  $('pane-password').classList.add('hidden');
+  closeSidebar();
   if(k==='announce')renderAnnounce();
+  window.scrollTo({top:0,behavior:'smooth'});
 }
-function showChangePassword(){
-  ['raids','members','stats','announce'].forEach(x=>{
-    $('pane-'+x).classList.add('hidden');
-    $('tab-'+x).classList.remove('on');
-  });
-  $('pane-password').classList.remove('hidden');
-  $('pane-password').scrollIntoView({behavior:'smooth'});
+function showCheckin(){
+  if(NEXTRAIDID){CURRAID=NEXTRAIDID;render();showTab('raids','checkin');setTimeout(()=>$('signupCard').scrollIntoView({behavior:'smooth'}),80);}
+  else{showTab('raids','checkin');showWarn('還沒有出團，先建立一場出團才能點名。');}
 }
+function setHallFilter(k){
+  HALLFILTER=k;
+  ['join','bench','leave','none'].forEach(x=>$('hallTab-'+x).classList.toggle('on',x===k));
+  renderHallSignups();
+}
+function showChangePassword(){showTab('password');}
 async function call(path,body,quiet){
   try{const d=await api(path,body);DATA=d.data;render();if(!quiet)await showOk(d.message);return d;}
   catch(e){showWarn(e.message);return null;}
@@ -451,7 +552,7 @@ function editRaid(id){const r=DATA.raids.find(x=>x.id===id);if(!r)return;
 async function saveRaid(){const d=await call('/api/company/raid-save',{id:$('raidId').value,title:$('raidTitle').value,boss:$('raidBoss').value,datetime:$('raidDatetime').value,place:$('raidPlace').value,needTotal:Number($('raidNeedTotal').value),needTank:Number($('raidNeedTank').value),needHealer:Number($('raidNeedHealer').value),needDps:Number($('raidNeedDps').value),note:$('raidNote').value});if(d)resetRaidForm();}
 async function deleteRaid(id,title){if(!await showConfirm('確定刪除出團「'+title+'」？報名紀錄一起刪除，不能復原。'))return;
   if(CURRAID===id)CURRAID='';await call('/api/company/raid-delete',{id});}
-function openSignup(raidId){CURRAID=raidId;render();$('signupCard').scrollIntoView({behavior:'smooth'});}
+function openSignup(raidId){CURRAID=raidId;render();showTab('raids','checkin');setTimeout(()=>$('signupCard').scrollIntoView({behavior:'smooth'}),80);}
 async function signup(memberId,status){await call('/api/company/signup',{raidId:CURRAID,memberId,status},true);}
 async function signupClear(memberId){await call('/api/company/signup-clear',{raidId:CURRAID,memberId},true);}
 async function attendance(memberId,att){await call('/api/company/attendance',{raidId:CURRAID,memberId,attendance:att},true);}
@@ -472,11 +573,17 @@ function raidCounts(raid){
 function roleClass(r){return r==='坦克'?'role-tank':r==='治療'?'role-healer':'role-dps';}
 function render(){
   $('whoName').textContent=DATA.user.name;
-  $('whoCompany').textContent=DATA.company.name+(DATA.company.neverExpire?'｜永不到期':DATA.company.expiresAt?'｜期限到 '+DATA.company.expiresAt.slice(0,10):'');
+  $('sideGuild').textContent=DATA.company.name;
+  $('topGuild').textContent=DATA.company.name;
+  $('hallGuild').textContent=DATA.company.name;
+  $('settingGuild').textContent=DATA.company.name;
+  $('settingLeader').textContent=DATA.user.name;
+  $('whoCompany').textContent=DATA.company.neverExpire?'永不到期':DATA.company.expiresAt?'期限到 '+DATA.company.expiresAt.slice(0,10):'使用中';
   if(!$('memberClass').options.length)$('memberClass').innerHTML=(DATA.classes||[]).map(c=>'<option>'+esc(c)+'</option>').join('');
   const raids=[...DATA.raids].sort((a,b)=>String(a.datetime).localeCompare(String(b.datetime)));
   const nowStr=DATA.today.date+'T'+DATA.today.hm;
   const next=raids.find(r=>String(r.datetime)>=nowStr)||raids[raids.length-1];
+  NEXTRAIDID=next?next.id:'';
   if(next){
     const c=raidCounts(next), pct=next.needTotal?Math.min(100,Math.round(c.join/next.needTotal*100)):0;
     $('nextRaid').innerHTML='<div style="font-size:20px"><b>'+esc(next.title)+'</b></div>'
@@ -487,6 +594,7 @@ function render(){
       +'<button class="small" onclick="openSignup(\''+next.id+'\')">報名／點名這場</button>';
   }else $('nextRaid').innerHTML='<p style="color:#c9a582">還沒有出團，在下面建立第一場，或載入範例看看。</p>';
   $('sampleBox').innerHTML=DATA.members.length?'':'<button class="ghost" onclick="loadSample()">載入範例（6 位成員＋一場團本）</button>';
+  renderHall(next,raids);
   $('raidList').innerHTML=raids.length?raids.map(r=>{
     const c=raidCounts(r);
     return '<div class="row"><span><b>'+esc(r.title)+'</b><br><span style="color:#c9a582">首領 '+esc(r.boss)+'｜'+esc(fmtDt(r.datetime))+(r.place?'｜'+esc(r.place):'')+'<br>參加 '+c.join+'/'+r.needTotal+'（坦 '+c.tank+'/'+r.needTank+' 治 '+c.healer+'/'+r.needHealer+' 輸 '+c.dps+'/'+r.needDps+'）請假 '+c.leave+' 候補 '+c.bench+' 到場 '+c.present+' 缺席 '+c.absent+'</span></span>'
@@ -527,6 +635,33 @@ function render(){
   if(keepA&&raids.some(r=>r.id===keepA))$('announceRaid').value=keepA;
   renderAnnounce();
 }
+function renderHall(next,raids){
+  if(next){
+    const c=raidCounts(next);
+    $('hallAnnounce').textContent='下一團「'+next.title+'」首領 '+next.boss+'，'+fmtDt(next.datetime)+' 集合'+(next.place?'，地點 '+next.place:'')+'。已報名參加 '+c.join+' / '+next.needTotal+' 人，還缺 '+Math.max(0,next.needTotal-c.join)+' 人，請大家準時集合。';
+    $('hallStats').textContent='成員 '+DATA.members.length+' 人｜出團 '+raids.length+' 場｜參加 '+c.join+' 人｜候補 '+c.bench+' 人｜請假 '+c.leave+' 人｜到場 '+c.present+' 人｜缺席 '+c.absent+' 人';
+  }else{
+    $('hallAnnounce').textContent='歡迎各位的加入，大家好！目前還沒有出團，會長建立出團後會顯示在這裡。';
+    $('hallStats').textContent='成員 '+DATA.members.length+' 人｜出團 0 場';
+  }
+  renderHallSignups();
+}
+function renderHallSignups(){
+  if(!DATA)return;
+  const list=$('hallSignupList');if(!list)return;
+  if(!NEXTRAIDID){list.innerHTML='<p style="color:#8a93a6">還沒有下一團，建立出團後這裡會顯示報名、候補與請假名單。</p>';return;}
+  const rows=DATA.members.filter(m=>{
+    const su=DATA.signups.find(x=>x.raidId===NEXTRAIDID&&x.memberId===m.id);
+    return HALLFILTER==='none'?!su:!!su&&su.status===HALLFILTER;
+  });
+  const label={join:'參加',bench:'候補',leave:'請假',none:'未報名'}[HALLFILTER];
+  list.innerHTML=rows.length?rows.map(m=>{
+    const su=DATA.signups.find(x=>x.raidId===NEXTRAIDID&&x.memberId===m.id);
+    const att=su&&su.attendance?(su.attendance==='present'?'・到場':'・缺席'):'';
+    return '<div class="row"><span><b>'+esc(m.name)+'</b> <span class="'+roleClass(m.role)+'">'+esc(m.className)+'／'+esc(m.role)+'</span> <span style="color:#8a93a6">裝等 '+(m.itemLevel||0)+att+'</span></span><span class="tag">'+label+'</span></div>';
+  }).join(''):'<p style="color:#8a93a6">目前沒有「'+label+'」的成員。</p>';
+}
+
 function renderAnnounce(){
   if(!DATA)return;
   const r=DATA.raids.find(x=>x.id===$('announceRaid').value);
@@ -551,11 +686,13 @@ async function copyAnnounce(){
 function enterApp(data){
   DATA=data;
   document.body.classList.remove('auth-mode');
-  $('heroBlock').classList.remove('hidden');
+  document.body.classList.add('app-mode');
+  $('heroBlock').classList.add('hidden');
   $('authView').classList.add('hidden');
   $('appView').classList.remove('hidden');
   render();
-  if(data.user.mustChangePassword)showWarn('你目前用的是臨時密碼，請點右上角「修改密碼」換成自己的新密碼。');
+  showTab('hall');
+  if(data.user.mustChangePassword)showWarn('你目前用的是臨時密碼，請點左側選單「修改密碼」換成自己的新密碼。');
 }
 // 總管理
 async function adminLogin(){
