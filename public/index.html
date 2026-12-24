@@ -106,26 +106,88 @@ footer a{color:#ffc53d;font-weight:700}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,#ff7a1a,#ffc53d)}
 .role-tank{color:#8fd0ff}.role-healer{color:#34d399}.role-dps{color:#ff7a1a}
 footer a{color:#ffc53d}
+
+/* 火焰分寶同款登入卡 */
+body.auth-mode{background:#08080d}
+body.auth-mode .wrap{max-width:620px;padding-top:28px}
+.auth-card{background:#15151d;border:1px solid #262633;border-radius:28px;padding:38px 30px 30px;margin:14px 0;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.auth-head{text-align:center;margin-bottom:30px}
+.auth-flame{font-size:52px;line-height:1;filter:drop-shadow(0 0 18px rgba(255,122,26,.85))}
+.auth-title{margin:14px 0 8px;color:#fff;font-size:42px;font-weight:900;letter-spacing:.5px;line-height:1.1}
+.auth-sub{color:#8a93a6;font-size:16px;letter-spacing:.55em;text-indent:.55em}
+.auth-card .card{background:transparent;border:0;border-radius:0;padding:0;margin:0;box-shadow:none}
+.auth-card .card h2{color:#fff;text-align:center;font-size:22px;margin:0 0 18px}
+.auth-card label{color:#8a93a6}
+.auth-card select{background:#1c1c26;border:1px solid #333344;border-radius:12px;padding:16px;color:#e8eaf2;margin-bottom:16px}
+.auth-card input{background:#eef2fb;border:1px solid #eef2fb;border-radius:12px;padding:16px;color:#15151d;margin-bottom:16px}
+.auth-card input::placeholder{color:#8a93a6}
+.auth-card input:focus,.auth-card select:focus{outline:2px solid #ffc53d;border-color:#ffc53d}
+.auth-card button{background:linear-gradient(180deg,#ffd95e,#f5a623);color:#1a1200;border-radius:12px;padding:16px;font-size:18px;margin-top:2px;box-shadow:none}
+.auth-card button.ghost{background:transparent;color:#ffc53d;border:1px solid #ffc53d}
+.auth-links{display:flex;justify-content:space-between;gap:10px;margin-top:24px}
+.auth-links a{color:#7f8aa3;font-size:15px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.auth-links a:hover{color:#ffc53d}
+.auth-extra{text-align:center;margin-top:16px;font-size:13px}
+.auth-extra a{color:#5f6a80;margin:0 8px;cursor:pointer;text-decoration:none}
+.auth-extra a:hover{color:#ffc53d}
+.auth-card .links a{color:#7f8aa3;text-decoration:none}
+.auth-card .links a:hover{color:#ffc53d}
+.auth-card p{color:#8a93a6!important}
+@media(max-width:520px){.auth-card{padding:30px 20px 24px}.auth-title{font-size:36px}.auth-links a{font-size:14px}}
+
+/* 火焰分寶同款整頁登入版面 */
+body.auth-mode{background:radial-gradient(circle at 72% 0%,rgba(255,166,0,.14),transparent 34%),#08080d;min-height:100vh}
+body.auth-mode .wrap{max-width:1280px;padding:0 28px 28px;min-height:100vh;display:flex;flex-direction:column}
+#authView{background:transparent;border:0;box-shadow:none;padding:0;margin:0;flex:1;display:flex;flex-direction:column}
+.landing{flex:1;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:48px;padding:48px 24px 36px}
+.brand{display:flex;align-items:center;gap:28px;justify-content:center}
+.brand-flame{font-size:132px;line-height:1;filter:drop-shadow(0 0 34px rgba(255,122,26,.9))}
+.brand h1{margin:0;color:#ffc53d;font-size:68px;line-height:1.05;font-weight:900;text-shadow:0 0 26px rgba(255,166,0,.35);white-space:nowrap}
+.brand p{margin:16px 0 0;color:#aeb8cc;font-size:21px;letter-spacing:.08em}
+.login-panel{width:100%;max-width:520px;justify-self:end;background:#15151d;border:1px solid #262633;border-radius:28px;padding:38px 34px 30px;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+.site-footer{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;padding:18px 8px 4px;color:#5f6a80;font-size:15px}
+.site-footer a{color:#aeb8cc;cursor:pointer;text-decoration:none;white-space:nowrap}
+.site-footer a:hover{color:#ffc53d}
+.site-footer a.hot{color:#ff7a1a;font-weight:900}
+.site-footer i{color:#333344;font-style:normal}
+.info-panel{max-width:860px;width:100%;margin:0 auto 18px;background:#15151d;border:1px solid #333344;border-radius:22px;padding:24px 28px;color:#d7dce8;line-height:1.85;white-space:pre-line}
+.info-panel h2{margin:0 0 10px;color:#ffc53d;font-size:24px}
+.info-panel a{color:#ffc53d}
+.info-close{width:auto;padding:9px 22px;margin-top:16px}
+@media(max-width:900px){
+ body.auth-mode .wrap{padding:0 16px 22px}
+ .landing{grid-template-columns:1fr;gap:26px;padding:34px 0 24px}
+ .brand{flex-direction:column;text-align:center;gap:8px}
+ .brand-flame{font-size:86px}
+ .brand h1{font-size:46px}
+ .brand p{font-size:17px;margin-top:8px}
+ .login-panel{justify-self:center;padding:30px 20px 24px}
+ .site-footer{gap:10px 14px;font-size:14px}
+ .site-footer i{display:none}
+}
 </style>
 </head>
-<body>
+<body class="auth-mode">
 <div class="wrap">
-<div class="hero" id="heroBlock">
+<div class="hero hidden" id="heroBlock">
 <img class="hero-art" src="/hero.webp?v=20261224b" alt="Q版魔獸角色專屬動作">
 </div>
 
-<div id="authView">
-  <div class="tabs">
-    <button id="tabLogin" class="on" onclick="showAuth('login')">一般登入</button>
-    <button id="tabRegister" onclick="showAuth('register')">註冊申請</button>
+<div id="authView" class="auth-card">
+ <div class="landing">
+  <section class="brand"><div class="brand-flame">🔥</div><div><h1>Flame Core</h1><p>線上遊戲公會出團排班系統</p></div></section>
+  <section class="login-panel">
+  <div class="auth-head">
+    <div class="auth-flame">🔥</div>
+    <div class="auth-title">Flame Core</div>
+    <div class="auth-sub">公會出團排班表</div>
   </div>
   <div class="card" id="loginCard">
-    <h2>會長登入</h2>
-    <label>公會名稱</label><select id="liCompany" onchange="syncCompany(this)"><option value="">選擇公會</option></select>
-    <label>帳號</label><input id="liAccount" autocomplete="username">
-    <label>密碼</label><input id="liPassword" type="password" autocomplete="current-password">
-    <button onclick="doLogin()">登入</button>
-    <div class="links"><a href="https://ultul99999-ctrl.github.io/flame-overview/" target="_blank" rel="noopener">🔥 火焰商品總覽</a><a onclick="showAuth('register')">註冊公會</a><a onclick="showAuth('forgot')">忘記密碼</a><a onclick="installApp()">安裝APP</a></div>
+    <select id="liCompany" onchange="syncCompany(this)"><option value="">選擇公會</option></select>
+    <input id="liAccount" autocomplete="username" placeholder="帳號">
+    <input id="liPassword" type="password" autocomplete="current-password" placeholder="密碼">
+    <button onclick="doLogin()">登入系統</button>
+    <div class="auth-links"><a onclick="applyJoinGuild()">申請加入公會</a><a onclick="showAuth('register')">註冊公會</a><a onclick="showAuth('forgot')">忘記密碼</a></div>
   </div>
   <div class="card hidden" id="registerCard">
     <h2>註冊公會</h2>
@@ -147,6 +209,10 @@ footer a{color:#ffc53d}
     <button onclick="doForgot()">送出重設申請</button>
     <div class="links"><a onclick="showAuth('login')">回到登入</a></div>
   </div>
+  </section>
+ </div>
+ <div id="infoPanel" class="info-panel hidden"><h2 id="infoTitle"></h2><div id="infoBody"></div><button class="info-close" onclick="hideInfo()">關閉</button></div>
+ <footer class="site-footer"><a class="hot" href="https://ultul99999-ctrl.github.io/flame-overview/" target="_blank" rel="noopener">火焰商品總覽</a><i>|</i><a onclick="showInfo('core')">核心用法</a><i>|</i><a onclick="showInfo('features')">功能說明</a><i>|</i><a onclick="showInfo('contact')">聯絡我們</a><i>|</i><a onclick="showInfo('pricing')">收費方式</a><i>|</i><a onclick="showInfo('terms')">服務條款</a><i>|</i><a onclick="showInfo('privacy')">隱私權政策</a><i>|</i><a onclick="showInfo('refund')">退款政策</a><i>|</i><a onclick="installApp()">安裝APP</a></footer>
 </div>
 
 <div id="appView" class="hidden">
@@ -292,10 +358,23 @@ function installApp(){
 }
 function showAuth(which){
   ['login','register','forgot'].forEach(k=>$(k+'Card').classList.toggle('hidden',k!==which));
-  $('tabLogin').classList.toggle('on',which==='login');
-  $('tabRegister').classList.toggle('on',which==='register');
   if(which==='login'||which==='forgot')loadCompanies();
 }
+function applyJoinGuild(){
+  showOk('成員加入公會不用註冊帳號。\n\n請聯絡你的會長，請會長登入後到「成員」把你的角色加進名單，就可以排進出團報名與點名。\n\n會長要建立自己的公會，請點「註冊公會」。');
+}
+
+const INFO={
+core:['核心用法','魔獸世界公會團本這樣排：\n\n1. 會長點「註冊公會」送出申請，等開通後用申請帳號登入。\n2. 到「成員」新增角色，選職業、坦克／治療／輸出定位，填裝等。\n3. 到「出團」建立團本，填首領、集合時間地點、總人數與坦克／治療／輸出名額。\n4. 依名單標記報名、候補、請假，下一團大卡會顯示進度與缺額。\n5. 開打前點名到場／缺席，統計出席率，誰常缺席一目了然。\n6. 到「公告」一鍵複製，貼到公會頻道、Discord 或 LINE 通知大家集合。'],
+features:['功能說明','・下一團大卡：首領、集合時間、報名進度與坦補輸出缺額\n・成員名單：13 種魔獸職業、定位、裝等\n・五種狀態：報名、候補、請假、到場、缺席\n・缺席統計與出席率\n・公告依定位分組，一鍵複製\n・手機可安裝到主畫面，資料長期保存\n・都可以客製化，依公會需求調整'],
+contact:['聯絡我們','官方 LINE：@036wntvk\n加好友：https://line.me/R/ti/p/@036wntvk\n\n註冊開通、客製化或其他商品問題，都可以加官方 LINE 詢問。'],
+pricing:['收費方式','公會出團排班表目前全部免費，試用版免費用。\n\n之後若開始收費，會先公告再實施，不會自動扣款。都可以客製化，需求請加官方 LINE @036wntvk 詢問。'],
+terms:['服務條款','使用本系統即同意：\n・註冊資料請填正確，帳號密碼請自行保管。\n・不得用本系統從事違法、詐騙或侵害他人權益的行為。\n・系統維護或主機異常時可能短暫無法使用，我們會盡力恢復。\n・違規或濫用帳號，管理員可停用該公會。\n・條款如有修改，會公告於本頁。'],
+privacy:['隱私權政策','我們只收集註冊與使用所需資料：公會名稱、會長角色名稱、帳號、信箱與出團排班紀錄。\n\n資料只用於開通帳號、寄送通知與提供排班功能，不會販售給第三方。密碼以加密方式保存，管理員看不到你的密碼。\n\n要刪除公會資料，請加官方 LINE @036wntvk 聯絡。'],
+refund:['退款政策','目前全部免費，沒有收費就沒有退款問題。\n\n之後若推出付費方案，退款方式會在收費公告時一併說明；客製化服務依雙方約定辦理。']
+};
+function showInfo(k){const d=INFO[k];if(!d)return;$('infoTitle').textContent=d[0];$('infoBody').textContent=d[1];$('infoPanel').classList.remove('hidden');$('infoPanel').scrollIntoView({behavior:'smooth'});}
+function hideInfo(){$('infoPanel').classList.add('hidden');}
 const COMPANY_SELECTS=['liCompany','fgCompany'];
 function syncCompany(el){
   COMPANY_SELECTS.forEach(id=>{if(id!==el.id)$(id).value=el.value;});
@@ -471,6 +550,8 @@ async function copyAnnounce(){
 }
 function enterApp(data){
   DATA=data;
+  document.body.classList.remove('auth-mode');
+  $('heroBlock').classList.remove('hidden');
   $('authView').classList.add('hidden');
   $('appView').classList.remove('hidden');
   render();
@@ -550,6 +631,7 @@ async function adminMaintenance(on){
 }
 (async()=>{
   if(location.pathname==='/admin'){
+    document.body.classList.remove('auth-mode');
     $('heroBlock').classList.add('hidden');
     $('authView').classList.add('hidden');
     $('adminView').classList.remove('hidden');
