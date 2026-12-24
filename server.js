@@ -17,7 +17,7 @@ if (!RESEND_API_KEY) console.log('提醒：未設定寄信金鑰（RESEND_API_KE
 const DATA_FILE = path.join(__dirname, 'data.json');
 const INDEX = path.join(__dirname, 'public', 'index.html');
 
-const PWA_FILES = { '/manifest.webmanifest': 'application/manifest+json; charset=utf-8', '/sw.js': 'text/javascript; charset=utf-8', '/icon-192.png': 'image/png', '/icon-512.png': 'image/png'};
+const PWA_FILES = { '/manifest.webmanifest': 'application/manifest+json; charset=utf-8', '/sw.js': 'text/javascript; charset=utf-8', '/icon-192.png': 'image/png', '/icon-512.png': 'image/png', '/hero.webp': 'image/webp'};
 function servePwa(req, res, pathname) {
 const type = PWA_FILES[pathname];
 if (!type || req.method!== 'GET') return false;
