@@ -265,7 +265,7 @@ return { ok: false, error: '傳到 DC 失敗：連不上 Discord，請稍後再�
 }
 }
 
-const MAINTENANCE_HTML = '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>目前維修中</title><link rel="icon" href="/favicon.ico?v=20261224-userflame" sizes="any"></head><body style="margin:0;background:#0b0b10;color:#f2ead8;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center"><div><div style="font-size:64px">🔧</div><h1 style="color:#f5c542">目前維修中，請稍後</h1><p style="color:#a99f83">網站正在更新，幾分鐘後就會恢復。<br>這頁會自動重新整理，不用一直按。</p></div></body></html>';
+const MAINTENANCE_HTML = '<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="30"><title>目前維修中</title><link rel="icon" href="/favicon.ico?v=20261224-userflame2" sizes="any"></head><body style="margin:0;background:#0b0b10;color:#f2ead8;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;text-align:center"><div><div style="font-size:64px">🔧</div><h1 style="color:#f5c542">目前維修中，請稍後</h1><p style="color:#a99f83">網站正在更新，幾分鐘後就會恢復。<br>這頁會自動重新整理，不用一直按。</p></div></body></html>';
 function maintenanceKeyOk(req) {
 const k = process.env.MAINTENANCE_KEY || '';
 const given = String(req.headers['x-maintenance-key'] || '');
